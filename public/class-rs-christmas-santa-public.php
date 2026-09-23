@@ -3,397 +3,524 @@
 /**
  * The public-facing functionality of the plugin.
  *
- * @link       https://therssoftware.com
+ * Renders all festive effects on the front-end and conditionally
+ * enqueues CSS/JS assets based on feature toggles.
+ *
  * @since      1.0.0
- *
  * @package    Rs_Christmas_Santa
  * @subpackage Rs_Christmas_Santa/public
- */
-
-/**
- * The public-facing functionality of the plugin.
- *
- * Defines the plugin name, version, and two examples hooks for how to
- * enqueue the public-facing stylesheet and JavaScript.
- *
- * @package    Rs_Christmas_Santa
- * @subpackage Rs_Christmas_Santa/public
- * @author     khorshed Alam <robelsust@gmail.com>
+ * @author     Khorshed Alam <robelsust@gmail.com>
  */
 class Rs_Christmas_Santa_Public {
 
 	/**
 	 * The ID of this plugin.
 	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $plugin_name    The ID of this plugin.
+	 * @since 1.0.0
+	 * @var   string
 	 */
 	private $plugin_name;
 
 	/**
 	 * The version of this plugin.
 	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $version    The current version of this plugin.
+	 * @since 1.0.0
+	 * @var   string
 	 */
 	private $version;
 
 	/**
 	 * Initialize the class and set its properties.
 	 *
-	 * @since    1.0.0
-	 * @param      string    $plugin_name       The name of the plugin.
-	 * @param      string    $version    The version of this plugin.
+	 * @since 1.0.0
+	 * @param string $plugin_name The name of the plugin.
+	 * @param string $version     The version of this plugin.
 	 */
 	public function __construct( $plugin_name, $version ) {
-
 		$this->plugin_name = $plugin_name;
-		$this->version = $version;
+		$this->version     = $version;
+	}
 
+	// =========================================================================
+	// Guard Helpers
+	// =========================================================================
+
+	/**
+	 * Check if the holiday schedule window is currently active.
+	 *
+	 * Delegates to the centralized date helper.
+	 *
+	 * @since 1.1.0
+	 * @return bool
+	 */
+	private function is_schedule_active() {
+		return Rs_Christmas_Santa_Date_Helper::is_within_schedule();
 	}
 
 	/**
-     * Show audio music on front-end. rs_christmas_santa
-     * @since    1.0.0
-     * @access   public
-     */
-    public function rs_christmas_santa_show_audio() {
-        $christmas_schedule_before_date = esc_attr(get_option('rs_christmas_santa_schedule_before_date'));
-        $christmas_schedule_active = esc_attr(get_option('rs_christmas_santa_schedule_active'));
-        
-        if ($christmas_schedule_active == 1) {
-            $schedule_time = explode(" ", $christmas_schedule_before_date);
-            $schedule_time_first_index = $schedule_time[0];
-            $schedule_time_last_index = $schedule_time[1];
-            $now_date = time();
-            $year = gmdate('Y');
-            
-            if ($schedule_time_last_index == 'day') {
-                $christmas_date = strtotime($year . '-12-25');
-                $upcoming_christmas_date = $christmas_date - $now_date;
-                $schedule_date = round($schedule_time_first_index * (60 * 60 * 24));
-                if ($upcoming_christmas_date <= $schedule_date) {
-                    $this->rs_christmas_santa_music_activities();
-                }
-            } else {
-                $christmas_date = strtotime($year . '-12-25 00:00:00');
-                $upcoming_christmas_date = $christmas_date - $now_date;
-                $schedule_date = round($schedule_time_first_index * (60 * 60));
-                if ($upcoming_christmas_date <= $schedule_date) {
-                    $this->rs_christmas_santa_music_activities();
-                }
-            }
-        } else {
-            $this->rs_christmas_santa_music_activities();
-        }
-    }
-
-    /**
-     * Show audio music on front-end.
-     * @since    1.0.0
-     * @access   public
-     */
-    public function rs_christmas_santa_music_activities() {
-        $music_activation = esc_attr(get_option('rs_christmas_santa_music_activation'));
-        $music_item = esc_attr(get_option('rs_christmas_santa_music_item'));
-        $music_show_on_page = (get_option('rs_music_show_on_page'));
-        $page_id = $this->wp_get_inspect_page_id();
-
-        // Check if music is activated and should be shown on this page
-        if ($music_activation == 1 && (empty($music_show_on_page) || in_array($page_id, $music_show_on_page))) {
-            $audio_close = '';
-            $class_audio = 'rs_audio';
-            $audio_controls = 'rs_audio-controls';
-            $pop_up_position = esc_attr(get_option('rs_christmas_santa_pop_up_position'));
-
-            // Set the position for the close button
-            $audio_close = ($pop_up_position == 1) ? 'rs_audio-close-left' : 'rs_audio-close-right';
-
-            // Use the uploads directory for the audio file
-            $upload_dir = wp_upload_dir();
-            $audio_url = trailingslashit($upload_dir['baseurl']) . 'rs-christmas-santa';
-            $image_url = plugin_dir_url(__FILE__) . 'images';
-           
-            // Close button image URL
-            $btnUrl = trailingslashit($image_url) . 'close-btn/x_button.png';
- 
-            // Output the HTML for the audio player
-            echo '<div id="rs_audio_div" class="' . esc_attr($class_audio) . '">';
-            echo '<div id="rs_audio_close" class="' . esc_attr($audio_close) . '">';
-            echo '<img src="' . esc_url($btnUrl) . '" alt="Close">';
-            echo '</div>';
-            echo '<audio id="mytrack" class="' . esc_attr($audio_controls) . '" onloadeddata="myOnLoadedData()">';
-            echo '<source src="' . esc_url($audio_url) . '/' . esc_attr($music_item) . '" type="audio/mp3">';
-            echo '</audio>';
-            echo '
-                <nav class="rs_audio-nav">
-                    <div id="rs_defaultBar">
-                        <div id="rs_progressBar"></div>
-                    </div>
-                    <div id="rs_buttons">
-                        <button type="button" id="rs_playButton"></button>
-                        <span id="rs_currentTime">0:00</span> / <span id="rs_fullDuration">0:00</span>
-                    </div>
-                </nav>';
-            echo '</div>';
-
-            // Enqueue the music control script
-            $this->enqueue_music_script($image_url);
-        }
-    }
-
-
-    public function enqueue_music_script($audio_url) {
-        // Make sure jQuery is enqueued if your JavaScript relies on it
-        wp_enqueue_script('jquery');
-
-        // Enqueue your audio script with a version based on file modification time
-        $script_path = plugin_dir_path(__FILE__) . 'js/rs_audio_script.js';
-        $script_version = file_exists($script_path) ? filemtime($script_path) : null;
-
-        wp_enqueue_script('rs_audio_script', plugin_dir_url(__FILE__) . 'js/rs_audio_script.js', array('jquery'), $script_version, true);
-
-        // Add inline script for setting the templateUrl variable
-        $inline_script = 'var templateUrl = "' . esc_url($audio_url) . '";';
-        wp_add_inline_script('rs_audio_script', $inline_script);
-    }
-
-
-
-    /**
-     * Get current page.
-     * Return the current page id.
-     * @since    1.0.0
-     * @access   public
-     */
-    public function wp_get_inspect_page_id() {
-        $page_id = get_queried_object_id();
-        return $page_id;
-    }
-    /**
-     * short code count down action hook register.
-     * @since    1.0.0
-     * @access   public
-     */
-    public function rs_christmas_santa_count_down_action(){
-        add_shortcode( 'rs_christmas_santa_count_down',array($this,'rs_christmas_santa_count_down') );
-    }
-    /**
-     * Show count down on front-end short code.
-     * @since    1.0.0
-     * @access   public
-     */
-    public function rs_christmas_santa_count_down($atts,$content=null){
-        ob_start();
-        $christmas_countdown_active = esc_attr( get_option( 'rs_christmas_santa_countdown_active' ) );
-        $christmas_countdown_after_text = esc_attr( get_option( 'rs_christmas_santa_countdown_after_text' ) );
-        $christmas_countdown_before_text = esc_attr( get_option( 'rs_christmas_santa_countdown_before_text' ) );
-        $christmas_countdown_type = esc_attr( get_option( 'rs_christmas_santa_countdown_type' ) );
-        $url =  plugin_dir_url(__FILE__).'images/count-down';
-        $now_date = time(); // or your date as well
-        $year = gmdate('Y');
-        $christmas_date = strtotime($year.'-12-25');
-        $date_diff = $christmas_date - $now_date ;
-        $upcoming_date = round($date_diff / (60 * 60 * 24));
-        if ($christmas_countdown_active == 1) {
-            echo '
-                    <div class="rs_count-down-main"> 
-                    <div class="rs_cr-count-down"> 
-                    <img src="'.esc_url($url).'/'.esc_attr($christmas_countdown_type).'">
-                    <div class="rs_cr-count-down-content"> 
-                    <p>'.esc_attr($christmas_countdown_before_text).'
-                    <strong style="color: #e12e20;font-size: 30px;padding: 25px 0px;line-height: 27px;">'.esc_attr($upcoming_date).' Days</strong>
-                    '.esc_attr($christmas_countdown_after_text).'</p>
-                    </div>
-                    </div>    
-                    </div>
-                    ';
-        }
-        return ob_get_clean();
-    }
-    /**
-     * Show pop-up santa design on front-end.
-     * @since    1.0.0
-     * @access   public
-     */
-    public function rs_christmas_santa_show_pop_up(){
-        $christmas_schedule_before_date = esc_attr(get_option( 'rs_christmas_santa_schedule_before_date' ));
-        $christmas_schedule_active = esc_attr(get_option( 'rs_christmas_santa_schedule_active' ));
-        if ($christmas_schedule_active == 1) {
-            $schedule_time = (explode(" ",$christmas_schedule_before_date));
-            $schedule_time_first_index = $schedule_time[0];
-            $schedule_time_last_index = $schedule_time[1];
-            $now_date = time();
-            $year = gmdate('Y');
-            if ($schedule_time_last_index == 'day') {
-                $christmas_date = strtotime($year.'-12-25');
-                $upcoming_christmas_date = $christmas_date - $now_date ;
-                $upcoming_date = round($schedule_time_first_index  *(60 * 60 * 24));
-                if ($upcoming_christmas_date <= $upcoming_date) {
-                    $this->rs_christmas_santa_activities();
-                }
-            }else {
-                $christmas_date = strtotime($year.'-12-25 00:00:00');
-                $upcoming_christmas_date = $christmas_date - $now_date;
-                $upcoming_date = round($schedule_time_first_index  *(60 * 60));
-                if ($upcoming_christmas_date <= $upcoming_date) {
-                    $this->rs_christmas_santa_activities();
-                }
-            }
-        }else {
-            $this->rs_christmas_santa_activities();
-        }
-    }
-    /**
-     * Show pop-up santa design on front-end.
-     * @since    1.0.0
-     * @access   public
-     */
-    public function rs_christmas_santa_activities(){
-       
-        $awesome_santa = esc_attr( get_option( 'rs_christmas_santa_awesome_santa' ) );
-        $awesome_santa_flying = esc_attr( get_option( 'rs_christmas_santa_awesome_santa_flying' ) );
-        $awesome_santa_flying_type = esc_attr( get_option( 'rs_christmas_santa_awesome_santa_flying_type' ) );
-        $awesome_santa_show_on_page = ( get_option( 'rs_christmas_santa_awesome_santa_show_on_page' ) );
-        $page_id = $this->wp_get_inspect_page_id();
-        if ($awesome_santa == 1) {
-            $url =  plugin_dir_url(__FILE__).'images/pop-up';
-            $btnUrl = str_replace("pop-up", "", esc_url($url) ).'close-btn';
-            $music_activation = esc_attr(get_option( 'rs_christmas_santa_music_activation' ));
-            $bottom='';
-            $pop_up_class_right = 'rs_pop-up-class-right';
-
-            $pop_up_class_left = 'rs_pop-up-class-left';
-            $pop_up_type = esc_attr(get_option( 'rs_christmas_santa_pop_up_type' ));
-            $pop_up_position = esc_attr( get_option( 'rs_christmas_santa_pop_up_position' ) );
-            
-            if ($awesome_santa_show_on_page == '') {
-                if ($awesome_santa_flying == 1) {
-                    echo "<div id=\"rs_pop_up\" class=\"rs_flying-santa animated ".esc_attr($awesome_santa_flying_type)."\">";
-                    echo '<div  id="rs_pop_up_close" class="rs_pop-up-close">';
-                    echo "<img src=\"".esc_url($btnUrl)."/x_button.png\">";
-                    echo '</div>';
-                    echo "<img class=\"rs_pop-up-img\" src=\"".esc_url($url)."/".esc_attr($pop_up_type)."\">";
-                    echo '</div>';
-                }else {
-                    if ($music_activation == 1 ) {
-                        $bottom = 'rs_pop-up-bottom-m-music';
-                    }else {
-                        $bottom = 'rs_pop-up-bottom-m';
-                    }
-                    if ($pop_up_position == 1) {
-                        echo "<div id=\"rs_pop_up\" class=\"".esc_attr($pop_up_class_right)." ".esc_attr($bottom)."\">";
-                        echo '<div  id="rs_pop_up_close" class="rs_pop-up-close" style="">';
-                        echo "<img src=\"".esc_url($btnUrl)."/x_button.png\">";
-                        echo '</div>';
-                        echo "<img class=\"rs_pop-up-img\"  src=\"".esc_url($url)."/".esc_attr($pop_up_type)."\">";
-                        echo '</div>';
-                    }else {
-                        echo "<div id=\"rs_pop_up\" class=\"".esc_attr($pop_up_class_left)." ".esc_attr($bottom)."\">";
-                        echo '<div  id="rs_pop_up_close" class="rs_pop-up-close" style="">';
-                        echo "<img src=\"".esc_url($btnUrl)."/x_button.png\">";
-                        echo '</div>';
-                        echo "<img class=\"rs_pop-up-img\"  src=\"".esc_url($url)."/".esc_attr($pop_up_type)."\">";
-                        echo '</div>';
-                    }
-                }
-            }else {
-                if(in_array($page_id,$awesome_santa_show_on_page)) {
-                    if ($awesome_santa_flying == 1) {
-                        echo "<div id=\"rs_pop_up\" class=\"rs_flying-santa animated ".esc_attr($awesome_santa_flying_type)."\">";
-                        echo '<div  id="rs_pop_up_close" class="rs_pop-up-close">';
-                        echo "<img src=\"".esc_url($btnUrl)."/x_button.png\">";
-                        echo '</div>';
-                        echo "<img class=\"rs_pop-up-img\" src=\"".esc_url($url)."/".esc_attr($pop_up_type)."\">";
-                        echo '</div>';
-                    }else {
-                        if ($music_activation == 1 ) {
-                            $bottom = 'rs_pop-up-bottom-m-music';
-                        }else {
-                            $bottom = 'rs_pop-up-bottom-m';
-                        }
-                        if ($pop_up_position == 1) {
-                            echo "<div id=\"rs_pop_up\" class=\"".esc_attr($pop_up_class_right)." ".esc_attr($bottom)."\">";
-                            echo '<div  id="rs_pop_up_close" class="rs_pop-up-close" style="">';
-                            echo "<img src=\"".esc_url($btnUrl)."/x_button.png\">";
-                            echo '</div>';
-                            echo "<img class=\"rs_pop-up-img\" src=\"".esc_url($url)."/".esc_attr($pop_up_type)."\">";
-                            echo '</div>';
-                        }else {
-                            echo "<div id=\"rs_pop_up\" class=\"".esc_attr($pop_up_class_left)." ".esc_attr($bottom)."\" >";
-                            echo '<div  id="rs_pop_up_close" class="rs_pop-up-close" style="">';
-                            echo "<img src=\"".esc_url($btnUrl)."/x_button.png\">";
-                            echo '</div>';
-                            echo "<img class=\"rs_pop-up-img\"  src=\"".esc_url($url)."/".esc_attr($pop_up_type)."\">";
-                            echo '</div>';
-                        }
-                    }
-                }
-            }
-        }
-    }
-	/**
-	 * Register the stylesheets for the public-facing side of the site.
+	 * Check if the current page is in the allowed pages list.
 	 *
-	 * @since    1.0.0
+	 * Returns true when the list is empty (show on all pages).
+	 *
+	 * @since 1.1.0
+	 * @param array|string $allowed_pages List of page IDs, or empty for all.
+	 * @return bool
+	 */
+	private function is_page_allowed( $allowed_pages ) {
+		if ( empty( $allowed_pages ) || ! is_array( $allowed_pages ) ) {
+			return true;
+		}
+		$page_id = get_queried_object_id();
+		return in_array( (string) $page_id, array_map( 'strval', $allowed_pages ), true );
+	}
+
+	/**
+	 * Check if effects should be hidden on mobile devices.
+	 *
+	 * @since 1.1.0
+	 * @return bool True if effects should be hidden.
+	 */
+	private function is_mobile_hidden() {
+		return ( '1' === (string) get_option( 'rs_christmas_santa_disable_mobile', '0' ) && wp_is_mobile() );
+	}
+
+	/**
+	 * Standard guard: skip rendering on admin, mobile-hidden, or inactive schedule.
+	 *
+	 * @since 1.2.0
+	 * @return bool True if rendering should be skipped.
+	 */
+	private function should_skip() {
+		return ( is_admin() || $this->is_mobile_hidden() || ! $this->is_schedule_active() );
+	}
+
+	// =========================================================================
+	// Frontend Renderers
+	// =========================================================================
+
+	/**
+	 * Render Santa popup on the front-end.
+	 *
+	 * @since 1.0.0
+	 */
+	public function show_popup() {
+		if ( $this->should_skip() ) {
+			return;
+		}
+
+		$awesome_santa = get_option( 'rs_christmas_santa_awesome_santa', '0' );
+		if ( '1' !== (string) $awesome_santa ) {
+			return;
+		}
+
+		$show_on_page = get_option( 'rs_christmas_santa_awesome_santa_show_on_page', array() );
+		if ( ! $this->is_page_allowed( $show_on_page ) ) {
+			return;
+		}
+
+		$flying          = get_option( 'rs_christmas_santa_awesome_santa_flying', '0' );
+		$flying_type     = sanitize_html_class( get_option( 'rs_christmas_santa_awesome_santa_flying_type', 'bounceIn' ) );
+		$pop_up_type     = sanitize_file_name( get_option( 'rs_christmas_santa_pop_up_type', 'popup_11.png' ) );
+		$pop_up_position = get_option( 'rs_christmas_santa_pop_up_position', '1' );
+		$music_active    = get_option( 'rs_christmas_santa_music_activation', '0' );
+
+		$img_url = RS_CHRISTMAS_SANTA_URL . 'public/images/pop-up/' . $pop_up_type;
+		$btn_url = RS_CHRISTMAS_SANTA_URL . 'public/images/close-btn/x_button.png';
+
+		$close_label = esc_attr__( 'Close', 'rs-christmas-santa' );
+		$santa_alt   = esc_attr__( 'Christmas Santa', 'rs-christmas-santa' );
+
+		if ( '1' === (string) $flying ) {
+			printf(
+				'<div id="rs_pop_up" class="rs_flying-santa animated %s">
+					<button type="button" id="rs_pop_up_close" class="rs_pop-up-close" aria-label="%s">
+						<img src="%s" alt="%s">
+					</button>
+					<img class="rs_pop-up-img" src="%s" alt="%s">
+				</div>',
+				esc_attr( $flying_type ),
+				$close_label,
+				esc_url( $btn_url ),
+				$close_label,
+				esc_url( $img_url ),
+				$santa_alt
+			);
+		} else {
+			$pos_class    = ( '1' === (string) $pop_up_position ) ? 'rs_pop-up-class-right' : 'rs_pop-up-class-left';
+			$bottom_class = ( '1' === (string) $music_active ) ? 'rs_pop-up-bottom-m-music' : 'rs_pop-up-bottom-m';
+
+			printf(
+				'<div id="rs_pop_up" class="%s %s">
+					<button type="button" id="rs_pop_up_close" class="rs_pop-up-close" aria-label="%s">
+						<img src="%s" alt="%s">
+					</button>
+					<img class="rs_pop-up-img" src="%s" alt="%s">
+				</div>',
+				esc_attr( $pos_class ),
+				esc_attr( $bottom_class ),
+				$close_label,
+				esc_url( $btn_url ),
+				$close_label,
+				esc_url( $img_url ),
+				$santa_alt
+			);
+		}
+	}
+
+	/**
+	 * Render festive music player on the front-end.
+	 *
+	 * @since 1.0.0
+	 */
+	public function show_audio() {
+		if ( $this->should_skip() ) {
+			return;
+		}
+
+		$music_activation = get_option( 'rs_christmas_santa_music_activation', '0' );
+		if ( '1' !== (string) $music_activation ) {
+			return;
+		}
+
+		$music_show_on_page = get_option( 'rs_christmas_santa_music_show_on_page', array() );
+		if ( ! $this->is_page_allowed( $music_show_on_page ) ) {
+			return;
+		}
+
+		$music_item = sanitize_file_name( get_option( 'rs_christmas_santa_music_item', 'jingle-bells.mp3' ) );
+		if ( empty( $music_item ) || '0' === $music_item ) {
+			$music_item = 'jingle-bells.mp3';
+		}
+
+		$audio_url = RS_CHRISTMAS_SANTA_URL . 'public/mp3/' . $music_item;
+		$btn_url   = RS_CHRISTMAS_SANTA_URL . 'public/images/close-btn/x_button.png';
+
+		?>
+		<div id="rs_audio_div" class="rs_audio">
+			<button type="button" id="rs_audio_close" aria-label="<?php esc_attr_e( 'Close Music', 'rs-christmas-santa' ); ?>">
+				<img src="<?php echo esc_url( $btn_url ); ?>" alt="<?php esc_attr_e( 'Close', 'rs-christmas-santa' ); ?>">
+			</button>
+			<audio id="mytrack" preload="metadata">
+				<source src="<?php echo esc_url( $audio_url ); ?>" type="audio/mpeg">
+			</audio>
+			<nav class="rs_audio-nav">
+				<button type="button" id="rs_playButton" aria-label="<?php esc_attr_e( 'Play / Pause', 'rs-christmas-santa' ); ?>"></button>
+				<div class="rs_audio-timeline">
+					<div id="rs_defaultBar"><div id="rs_progressBar"></div></div>
+					<div class="rs_audio-time-wrap">
+						<span id="rs_currentTime">0:00</span>
+						<span id="rs_fullDuration">0:00</span>
+					</div>
+				</div>
+			</nav>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render holiday announcement banner if enabled.
+	 *
+	 * @since 1.1.0
+	 */
+	public function show_banner() {
+		if ( is_admin() || ! $this->is_schedule_active() ) {
+			return;
+		}
+
+		$banner_active = get_option( 'rs_christmas_santa_banner_active', '0' );
+		if ( '1' !== (string) $banner_active ) {
+			return;
+		}
+
+		$banner_text      = get_option( 'rs_christmas_santa_banner_text', __( '🎅 Merry Christmas & Happy Holidays!', 'rs-christmas-santa' ) );
+		$banner_link_text = get_option( 'rs_christmas_santa_banner_link_text', '' );
+		$banner_link_url  = get_option( 'rs_christmas_santa_banner_link_url', '' );
+
+		?>
+		<div id="rs_xmas_announcement_bar" class="sticky-top">
+			<span><?php echo esc_html( $banner_text ); ?></span>
+			<?php if ( ! empty( $banner_link_text ) && ! empty( $banner_link_url ) ) : ?>
+				<a href="<?php echo esc_url( $banner_link_url ); ?>"><?php echo esc_html( $banner_link_text ); ?> &raquo;</a>
+			<?php endif; ?>
+			<button type="button" id="rs_xmas_banner_close" aria-label="<?php esc_attr_e( 'Dismiss Banner', 'rs-christmas-santa' ); ?>">&times;</button>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render Christmas Lights on the front-end.
+	 *
+	 * Outputs pure CSS animated string lights. All HTML is generated
+	 * internally — no user input is used in the markup.
+	 *
+	 * @since 1.2.0
+	 */
+	public function show_lights() {
+		if ( $this->should_skip() ) {
+			return;
+		}
+
+		$lights_active = get_option( 'rs_christmas_santa_lights_active', '0' );
+		if ( '1' !== (string) $lights_active ) {
+			return;
+		}
+
+		$style    = sanitize_key( get_option( 'rs_christmas_santa_lights_style', 'classic' ) );
+		$color    = sanitize_key( get_option( 'rs_christmas_santa_lights_color', 'multicolor' ) );
+		$position = sanitize_key( get_option( 'rs_christmas_santa_lights_position', 'top' ) );
+
+		$allowed_styles = array( 'classic', 'c9', 'round', 'star', 'icicle' );
+		if ( ! in_array( $style, $allowed_styles, true ) ) {
+			$style = 'classic';
+		}
+
+		$allowed_colors = array( 'multicolor', 'warm', 'redgreen', 'bluesilver', 'gold' );
+		if ( ! in_array( $color, $allowed_colors, true ) ) {
+			$color = 'multicolor';
+		}
+
+		// Generate bulb <li> elements. Safe: internally generated, no user input.
+		$bulb_count = 30;
+		$bulbs_html = '';
+		$is_star    = ( 'star' === $style );
+		for ( $i = 0; $i < $bulb_count; $i++ ) {
+			$bulbs_html .= $is_star
+				? '<li><span class="rs-star-inner"></span></li>'
+				: '<li></li>';
+		}
+
+		$classes = sprintf(
+			'rs-xmas-lights rs-xmas-lights--%s rs-xmas-lights--%s',
+			esc_attr( $style ),
+			esc_attr( $color )
+		);
+
+		// Top lights.
+		echo '<div class="' . $classes . '" aria-hidden="true">';  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- classes built from whitelisted values above.
+		echo '<ul>' . $bulbs_html . '</ul>';  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- internally generated HTML.
+		echo '</div>';
+
+		// Bottom lights if position is "both".
+		if ( 'both' === $position ) {
+			echo '<div class="' . $classes . ' rs-xmas-lights--bottom" aria-hidden="true">';  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<ul>' . $bulbs_html . '</ul>';  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '</div>';
+		}
+	}
+
+	/**
+	 * Register countdown shortcode.
+	 *
+	 * @since 1.0.0
+	 */
+	public function register_countdown_shortcode() {
+		add_shortcode( 'rs_christmas_santa_count_down', array( $this, 'render_countdown_shortcode' ) );
+	}
+
+	/**
+	 * Shortcode callback for Christmas Countdown.
+	 *
+	 * Uses the centralized date helper for calculations.
+	 *
+	 * @since 1.0.0
+	 * @param array $atts Shortcode attributes (unused).
+	 * @return string Countdown HTML.
+	 */
+	public function render_countdown_shortcode( $atts ) {
+		$countdown_active = get_option( 'rs_christmas_santa_countdown_active', '1' );
+		if ( '1' !== (string) $countdown_active ) {
+			return '';
+		}
+
+		$before_text    = get_option( 'rs_christmas_santa_countdown_before_text', __( 'Christmas in', 'rs-christmas-santa' ) );
+		$after_text     = get_option( 'rs_christmas_santa_countdown_after_text', __( 'Days Left', 'rs-christmas-santa' ) );
+		$countdown_type = sanitize_file_name( get_option( 'rs_christmas_santa_countdown_type', 'count-down-1.png' ) );
+		$img_url        = RS_CHRISTMAS_SANTA_URL . 'public/images/count-down/' . $countdown_type;
+
+		$display_text = Rs_Christmas_Santa_Date_Helper::get_countdown_text( esc_html( $after_text ) );
+
+		ob_start();
+		?>
+		<div class="rs_count-down-main">
+			<div class="rs_cr-count-down">
+				<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr__( 'Christmas Countdown', 'rs-christmas-santa' ); ?>">
+				<div class="rs_cr-count-down-content">
+					<p>
+						<?php if ( ! empty( $before_text ) ) : ?>
+							<span><?php echo esc_html( $before_text ); ?></span>
+						<?php endif; ?>
+						<strong><?php echo esc_html( $display_text ); ?></strong>
+					</p>
+				</div>
+			</div>
+		</div>
+		<?php
+		return ob_get_clean();
+	}
+
+	// =========================================================================
+	// Asset Enqueue
+	// =========================================================================
+
+	/**
+	 * Register the stylesheets for the public-facing side.
+	 *
+	 * Only enqueues feature-specific CSS when that feature is enabled,
+	 * keeping the page weight minimal.
+	 *
+	 * @since 1.0.0
 	 */
 	public function enqueue_styles() {
+		if ( is_admin() ) {
+			return;
+		}
 
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in Rs_Christmas_Santa_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The Rs_Christmas_Santa_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
-		if ( !is_admin() ) {
-            // Check if it's the front end
-            if (is_front_page() || is_page()) {
-                // Enqueue animate.min.css only on specific pages or posts
-                wp_enqueue_style( $this->plugin_name . 'animate.min', plugin_dir_url( __FILE__ ) . 'css/animate.css', array(), $this->version, 'all' );
+		$base_url = RS_CHRISTMAS_SANTA_URL . 'public/';
 
-                // Enqueue rs-christmas-santa-public.css only on specific pages or posts
-                wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/rs-christmas-santa-public.css', array(), $this->version, 'all' );
-            }
-        }
+		wp_enqueue_style(
+			$this->plugin_name . '-animate',
+			$base_url . 'css/animate.css',
+			array(),
+			$this->version,
+			'all'
+		);
 
+		wp_enqueue_style(
+			$this->plugin_name,
+			$base_url . 'css/rs-christmas-santa-public.css',
+			array(),
+			$this->version,
+			'all'
+		);
+
+		// Christmas Lights CSS — only when enabled.
+		if ( '1' === (string) get_option( 'rs_christmas_santa_lights_active', '0' ) && ! $this->is_mobile_hidden() && $this->is_schedule_active() ) {
+			wp_enqueue_style(
+				$this->plugin_name . '-lights',
+				$base_url . 'css/christmas-lights.css',
+				array(),
+				$this->version,
+				'all'
+			);
+		}
+
+		// Sleigh CSS — only when enabled.
+		if ( '1' === (string) get_option( 'rs_christmas_santa_sleigh_active', '0' ) && ! $this->is_mobile_hidden() && $this->is_schedule_active() ) {
+			wp_enqueue_style(
+				$this->plugin_name . '-sleigh',
+				$base_url . 'css/sleigh.css',
+				array(),
+				$this->version,
+				'all'
+			);
+		}
 	}
 
 	/**
-	 * Register the JavaScript for the public-facing side of the site.
+	 * Register JavaScript for the public-facing side.
 	 *
-	 * @since    1.0.0
+	 * All scripts are vanilla JS with zero external dependencies.
+	 * Feature scripts are conditionally loaded only when enabled.
+	 *
+	 * @since 1.0.0
 	 */
-	public function enqueue_scripts() { 
-		if ( !is_admin() ) {
-            // Check if it's the front end
-             if (is_front_page() || is_page()) {
-                // Enqueue audio.js only on specific pages or posts
-                wp_enqueue_script($this->plugin_name . 'audio-js', plugin_dir_url(__FILE__) . 'js/audio.js', array('jquery'), $this->version, true);
+	public function enqueue_scripts() {
+		if ( is_admin() ) {
+			return;
+		}
 
-                // Enqueue rs-christmas-santa-public.js only on specific pages or posts
-                wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/rs-christmas-santa-public.js', array('jquery'), $this->version, true);
-            }
-        }
+		$base_url = RS_CHRISTMAS_SANTA_URL . 'public/';
 
+		// Core public script (popup close, banner dismiss).
+		wp_enqueue_script(
+			$this->plugin_name,
+			$base_url . 'js/rs-christmas-santa-public.js',
+			array(),
+			$this->version,
+			true
+		);
+
+		// Audio player.
+		if ( '1' === (string) get_option( 'rs_christmas_santa_music_activation', '0' ) ) {
+			wp_enqueue_script(
+				$this->plugin_name . '-audio',
+				$base_url . 'js/audio.js',
+				array(),
+				$this->version,
+				true
+			);
+		}
+
+		// Snowfall.
+		if ( '1' === (string) get_option( 'rs_christmas_santa_snow_active', '0' ) && ! $this->is_mobile_hidden() && $this->is_schedule_active() ) {
+			wp_enqueue_script(
+				$this->plugin_name . '-snow',
+				$base_url . 'js/snow.js',
+				array(),
+				$this->version,
+				true
+			);
+
+			$density_map = array( 'light' => 45, 'medium' => 85, 'heavy' => 160 );
+			$density     = get_option( 'rs_christmas_santa_snow_density', 'medium' );
+			$flake_count = isset( $density_map[ $density ] ) ? $density_map[ $density ] : 85;
+
+			wp_localize_script( $this->plugin_name . '-snow', 'rsChristmasSantaSnowConfig', array(
+				'enabled'    => true,
+				'flakeCount' => $flake_count,
+				'color'      => sanitize_hex_color( get_option( 'rs_christmas_santa_snow_color', '#ffffff' ) ) ?: '#ffffff',
+			) );
+		}
+
+		// Cursor Trail.
+		if ( '1' === (string) get_option( 'rs_christmas_santa_cursor_active', '0' ) && ! $this->is_mobile_hidden() && $this->is_schedule_active() ) {
+			wp_enqueue_script(
+				$this->plugin_name . '-cursor-trail',
+				$base_url . 'js/cursor-trail.js',
+				array(),
+				$this->version,
+				true
+			);
+
+			wp_localize_script( $this->plugin_name . '-cursor-trail', 'rsChristmasCursorConfig', array(
+				'enabled' => true,
+				'style'   => sanitize_key( get_option( 'rs_christmas_santa_cursor_style', 'snowflakes' ) ),
+			) );
+		}
+
+		// Sleigh Fly-Across.
+		if ( '1' === (string) get_option( 'rs_christmas_santa_sleigh_active', '0' ) && ! $this->is_mobile_hidden() && $this->is_schedule_active() ) {
+			wp_enqueue_script(
+				$this->plugin_name . '-sleigh',
+				$base_url . 'js/sleigh.js',
+				array(),
+				$this->version,
+				true
+			);
+
+			wp_localize_script( $this->plugin_name . '-sleigh', 'rsChristmasSleighConfig', array(
+				'enabled'   => true,
+				'direction' => sanitize_key( get_option( 'rs_christmas_santa_sleigh_direction', 'ltr' ) ),
+				'interval'  => absint( get_option( 'rs_christmas_santa_sleigh_interval', 60 ) ),
+				'speed'     => sanitize_text_field( get_option( 'rs_christmas_santa_sleigh_speed', '12s' ) ),
+			) );
+		}
+
+		// Confetti Burst.
+		if ( '1' === (string) get_option( 'rs_christmas_santa_confetti_active', '0' ) && $this->is_schedule_active() ) {
+			wp_enqueue_script(
+				$this->plugin_name . '-confetti',
+				$base_url . 'js/confetti.js',
+				array(),
+				$this->version,
+				true
+			);
+
+			wp_localize_script( $this->plugin_name . '-confetti', 'rsChristmasConfettiConfig', array(
+				'enabled' => true,
+				'delay'   => 800,
+				'colors'  => array( '#ff4136', '#2ecc40', '#ffd700', '#0074d9', '#ff851b', '#b10dc9', '#ffffff' ),
+			) );
+		}
 	}
-
-    function rs_add_async_attribute( $tag, $handle ) { 
-
-        if ($this->plugin_name.'audio-js' === $handle ) {
-            return str_replace( '<script ', '<script async ', $tag );
-        }
-        if ( $this->plugin_name === $handle ) {
-            return str_replace( '<script ', '<script async ', $tag );
-        }
-
-       return $tag;
-    } 
-
 }

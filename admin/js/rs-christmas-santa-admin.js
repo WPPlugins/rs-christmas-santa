@@ -1,49 +1,109 @@
-(function( $ ) {
-	'use strict';
- 
-	jQuery(document).ready(function() {
+/**
+ * Rs Christmas Santa - Admin JavaScript
+ * Vanilla JS — no jQuery dependency.
+ */
+(function() {
+    'use strict';
 
+    document.addEventListener('DOMContentLoaded', function() {
+        var previewImg = document.getElementById('rs-preview-santa-img');
 
-	// pop up santa
-	 // Initial check: if any radio button is checked on page load, add the highlight class to its parent
-	jQuery('#rs_popup-display-chirsmas label input[type=radio]').each(function() {
-	    if (jQuery(this).is(':checked')) {
-	        jQuery(this).parent().parent().parent().addClass('highlight');
-	    }
-	});
+        // ---- Santa popup picker interaction ----
+        var popupPicker = document.getElementById('rs_popup_picker');
+        if (popupPicker) {
+            var popupRadios = popupPicker.querySelectorAll('.rs-picker-item input[type="radio"]');
+            popupRadios.forEach(function(radio) {
+                radio.addEventListener('change', function() {
+                    // Remove selected class from all items in this picker
+                    popupPicker.querySelectorAll('.rs-picker-item').forEach(function(item) {
+                        item.classList.remove('selected');
+                    });
+                    // Add selected to parent
+                    var parent = this.closest('.rs-picker-item');
+                    if (parent) parent.classList.add('selected');
 
-	// Event listener for change
-	jQuery('#rs_popup-display-chirsmas label input[type=radio]').change(function() {
-	    // Remove the highlight class from all parent label elements
-	    jQuery('#rs_popup-display-chirsmas .rs_popup-display').removeClass('highlight');
+                    // Update preview
+                    var previewUrl = this.getAttribute('data-preview-url') || this.dataset.previewUrl;
+                    if (previewUrl && previewImg) {
+                        previewImg.setAttribute('src', previewUrl);
+                    }
+                });
+            });
+        }
 
-	    // If this radio button is checked, add the highlight class to its parent label
-	    if (jQuery(this).is(':checked')) {
-	        jQuery(this).parent().parent().parent().addClass('highlight');
-	    }
-	});
+        // ---- Countdown picker interaction ----
+        var countdownPicker = document.getElementById('rs_countdown_picker');
+        if (countdownPicker) {
+            var countdownRadios = countdownPicker.querySelectorAll('.rs-picker-item input[type="radio"]');
+            countdownRadios.forEach(function(radio) {
+                radio.addEventListener('change', function() {
+                    countdownPicker.querySelectorAll('.rs-picker-item').forEach(function(item) {
+                        item.classList.remove('selected');
+                    });
+                    var parent = this.closest('.rs-picker-item');
+                    if (parent) parent.classList.add('selected');
 
-	// countdown santa
-	 // Initial check: if any radio button is checked on page load, add the highlight class to its parent
-	jQuery('#rs_christmas_santa_countdown_type label input[type=radio]').each(function() {
-	    if (jQuery(this).is(':checked')) {
-	        jQuery(this).parent().parent().parent().addClass('highlight');
-	    }
-	});
+                    var previewUrl = this.getAttribute('data-preview-url') || this.dataset.previewUrl;
+                    if (previewUrl && previewImg) {
+                        previewImg.setAttribute('src', previewUrl);
+                    }
+                });
+            });
+        }
 
-	// Event listener for change
-	jQuery('#rs_christmas_santa_countdown_type label input[type=radio]').change(function() {
-	    // Remove the highlight class from all parent label elements
-	    jQuery('#rs_christmas_santa_countdown_type .rs_popup-display').removeClass('highlight');
+        // ---- Flying animation selector change in preview ----
+        var flyingTypeSelect = document.querySelector('select[name="rs_christmas_santa_awesome_santa_flying_type"]');
+        if (flyingTypeSelect && previewImg) {
+            flyingTypeSelect.addEventListener('change', function() {
+                var animClass = this.value;
+                previewImg.className = '';
+                previewImg.classList.add('animated', animClass);
+            });
+        }
 
-	    // If this radio button is checked, add the highlight class to its parent label
-	    if (jQuery(this).is(':checked')) {
-	        jQuery(this).parent().parent().parent().addClass('highlight');
-	    }
-	});
+        // ---- Copy Countdown Shortcode to clipboard ----
+        var copyBtn = document.getElementById('rs-copy-shortcode-btn');
+        var codeElem = document.getElementById('rs-countdown-code');
 
+        function copyShortcode() {
+            var text = '[rs_christmas_santa_count_down]';
+            var doFeedback = function() {
+                if (!copyBtn) return;
+                var icon = copyBtn.querySelector('.dashicons');
+                if (icon) {
+                    icon.className = 'dashicons dashicons-yes';
+                    copyBtn.classList.add('copied');
+                    setTimeout(function() {
+                        icon.className = 'dashicons dashicons-admin-page';
+                        copyBtn.classList.remove('copied');
+                    }, 1800);
+                }
+            };
 
-	});
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(doFeedback).catch(function() {
+                    fallbackCopy(text, doFeedback);
+                });
+            } else {
+                fallbackCopy(text, doFeedback);
+            }
+        }
 
-  })( jQuery );
+        function fallbackCopy(text, cb) {
+            var input = document.createElement('textarea');
+            input.value = text;
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+            document.body.appendChild(input);
+            input.select();
+            try {
+                document.execCommand('copy');
+                if (cb) cb();
+            } catch (e) {}
+            document.body.removeChild(input);
+        }
 
+        if (copyBtn) copyBtn.addEventListener('click', copyShortcode);
+        if (codeElem) codeElem.addEventListener('click', copyShortcode);
+    });
+})();

@@ -122,6 +122,11 @@ class Rs_Christmas_Santa {
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-rs-christmas-santa-public.php';
 
+		/**
+		 * Date helper for centralized Christmas date calculations.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-rs-christmas-santa-date-helper.php';
+
 		$this->loader = new Rs_Christmas_Santa_Loader();
 
 	}
@@ -157,10 +162,8 @@ class Rs_Christmas_Santa {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
 
-		$this->loader->add_action( 'admin_init', $plugin_admin, 'rs_christmas_santa_register_custom_fields' );
-		$this->loader->add_action( 'admin_menu', $plugin_admin, 'rs_christmas_santa' ); 
-
-
+		$this->loader->add_action( 'admin_init', $plugin_admin, 'register_settings' );
+		$this->loader->add_action( 'admin_menu', $plugin_admin, 'register_menu' );
 	}
 
 	/**
@@ -177,13 +180,35 @@ class Rs_Christmas_Santa {
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
 
-		$this->loader->add_action( 'wp_footer', $plugin_public, 'rs_christmas_santa_show_pop_up' );
-		$this->loader->add_action( 'wp_footer', $plugin_public, 'rs_christmas_santa_show_audio' );
-		$this->loader->add_action( 'init', $plugin_public, 'rs_christmas_santa_count_down_action' );
-		 
-		$this->loader->add_action( 'template_redirect', $plugin_public, 'wp_get_inspect_page_id' );
-		$this->loader->add_filter( 'script_loader_tag', $plugin_public, 'rs_add_async_attribute',10, 2 );
+		$this->loader->add_action( 'wp_footer', $plugin_public, 'show_popup' );
+		$this->loader->add_action( 'wp_footer', $plugin_public, 'show_audio' );
+		$this->loader->add_action( 'wp_body_open', $plugin_public, 'show_banner' );
+		$this->loader->add_action( 'wp_footer', $plugin_public, 'show_lights' );
+		$this->loader->add_action( 'init', $plugin_public, 'register_countdown_shortcode' );
 
+		// Register Gutenberg Countdown Block
+		$this->loader->add_action( 'init', $this, 'register_countdown_block' );
+	}
+
+	/**
+	 * Register the Christmas Countdown Gutenberg block.
+	 */
+	public function register_countdown_block() {
+		$block_dir = plugin_dir_path( dirname( __FILE__ ) ) . 'blocks/countdown';
+		if ( ! file_exists( $block_dir . '/block.json' ) ) {
+			return;
+		}
+
+		register_block_type( $block_dir );
+
+		// Pass plugin URL to editor script
+		wp_localize_script(
+			'rs-christmas-santa-countdown-editor-script',
+			'rsCountdownBlockData',
+			array(
+				'pluginUrl' => plugin_dir_url( dirname( __FILE__ ) ),
+			)
+		);
 	}
 
 	/**
