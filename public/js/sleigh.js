@@ -6,6 +6,7 @@
     'use strict';
 
     document.addEventListener('DOMContentLoaded', function() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var config = window.rsChristmasSleighConfig || null;
         if (!config || !config.enabled) return;
 
@@ -38,6 +39,44 @@
 
             // Calculate actual animation duration
             var durationMs = parseFloat(speed) * 1000;
+
+            // Pro: Parachute Gift Drop
+            if (config.giftDrop) {
+                setTimeout(function() {
+                    if (!container.parentNode) return;
+                    var rect = container.getBoundingClientRect();
+                    var dropX = rect.left + rect.width / 2;
+                    if (dropX < 60 || dropX > window.innerWidth - 60) {
+                        dropX = window.innerWidth / 2;
+                    }
+
+                    var dropEl = document.createElement('div');
+                    dropEl.className = 'rs-sleigh-parachute-drop';
+                    dropEl.style.left = dropX + 'px';
+                    dropEl.innerHTML = '<span class="rs-parachute-emoji">🪂</span><span class="rs-parachute-gift">🎁</span>';
+                    dropEl.setAttribute('role', 'button');
+                    dropEl.setAttribute('tabindex', '0');
+                    dropEl.setAttribute('title', 'Catch Santa\'s secret gift!');
+                    document.body.appendChild(dropEl);
+
+                    function onDropClick(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (typeof window.rsLaunchConfetti === 'function') {
+                            window.rsLaunchConfetti();
+                        }
+                        if (dropEl.parentNode) dropEl.parentNode.removeChild(dropEl);
+                        var modal = document.getElementById('rs-santa-gift-modal-backdrop');
+                        if (modal) modal.classList.add('rs-active');
+                    }
+
+                    dropEl.addEventListener('click', onDropClick);
+
+                    setTimeout(function() {
+                        if (dropEl.parentNode) dropEl.parentNode.removeChild(dropEl);
+                    }, 8000);
+                }, durationMs * 0.4);
+            }
 
             setTimeout(function() {
                 if (container.parentNode) {

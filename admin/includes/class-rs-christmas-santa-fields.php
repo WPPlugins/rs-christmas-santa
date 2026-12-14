@@ -641,4 +641,116 @@ class Rs_Christmas_Santa_Fields {
 		</select>
 		<?php
 	}
+
+	// =========================================================================
+	// Pro Feature Fields
+	// =========================================================================
+
+	public function render_custom_mascot_field() {
+		$url = (string) get_option( 'rs_santa_pro_custom_mascot_url', '' );
+		?>
+		<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;max-width:620px;">
+			<div style="display:flex;gap:12px;align-items:center;margin-top:8px;">
+				<input type="url" id="rs_santa_pro_custom_mascot_url" name="rs_santa_pro_custom_mascot_url" value="<?php echo esc_url( $url ); ?>" class="regular-text" placeholder="https://example.com/brand-mascot.png">
+				<button type="button" id="rs_santa_custom_mascot_btn" class="button">
+					<?php esc_html_e( 'Upload Artwork', 'rs-christmas-santa' ); ?>
+				</button>
+			</div>
+			<?php if ( ! empty( $url ) ) : ?>
+				<div style="margin-top:10px;">
+					<img src="<?php echo esc_url( $url ); ?>" alt="Custom Mascot Preview" style="max-height:80px;border-radius:6px;border:1px solid #cbd5e1;padding:4px;background:#f8fafc;">
+				</div>
+			<?php endif; ?>
+			<p class="description" style="margin-top:6px;"><?php esc_html_e( 'Upload your company mascot, branded logo character, or custom holiday avatar (.png, .webp, .svg) to replace the stock Santa.', 'rs-christmas-santa' ); ?></p>
+		</div>
+		<?php
+	}
+
+	public function render_custom_music_field() {
+		$url = (string) get_option( 'rs_santa_pro_custom_music_url', '' );
+		?>
+		<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;max-width:620px;">
+			<div style="display:flex;gap:12px;align-items:center;margin-top:8px;">
+				<input type="url" id="rs_santa_pro_custom_music_url" name="rs_santa_pro_custom_music_url" value="<?php echo esc_url( $url ); ?>" class="regular-text" placeholder="https://example.com/holiday-jingle.mp3">
+				<button type="button" id="rs_santa_custom_music_btn" class="button">
+					<?php esc_html_e( 'Upload MP3', 'rs-christmas-santa' ); ?>
+				</button>
+			</div>
+			<p class="description" style="margin-top:6px;"><?php esc_html_e( 'Upload your own custom MP3 holiday soundtrack via WordPress Media Library to replace the bundled tracks.', 'rs-christmas-santa' ); ?></p>
+		</div>
+		<?php
+	}
+
+	public function render_sleigh_drop_field() {
+		$enabled = (int) get_option( 'rs_santa_pro_sleigh_drop', 0 );
+		?>
+		<div>
+			<div style="margin-top:6px;">
+				<label>
+					<input type="checkbox" name="rs_santa_pro_sleigh_drop" value="1" <?php checked( $enabled, 1 ); ?>>
+					<strong><?php esc_html_e( 'Enable Santa Flying Parachute Gift Drops', 'rs-christmas-santa' ); ?></strong>
+				</label>
+			</div>
+			<p class="description"><?php esc_html_e( 'When the sleigh flies across the screen, Santa drops a floating parachute gift package. Clicking it opens a secret discount gift voucher for visitors!', 'rs-christmas-santa' ); ?></p>
+		</div>
+		<?php
+	}
+
+	public function render_gift_box_field() {
+		$enabled  = (int) get_option( 'rs_santa_pro_gift_box_enable', 0 );
+		$coupon   = (string) get_option( 'rs_santa_pro_gift_coupon', 'SANTA20' );
+		$discount = (string) get_option( 'rs_santa_pro_gift_discount', 'Get 20% OFF Your Entire Holiday Order!' );
+		?>
+		<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:16px;max-width:640px;">
+			<div style="margin-top:6px;">
+				<label>
+					<input type="checkbox" name="rs_santa_pro_gift_box_enable" value="1" <?php checked( $enabled, 1 ); ?>>
+					<strong><?php esc_html_e( 'Enable Floating Animated Gift Box Pop-Up', 'rs-christmas-santa' ); ?></strong>
+				</label>
+			</div>
+
+			<div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+				<div>
+					<label><strong><?php esc_html_e( 'WooCommerce Coupon Code:', 'rs-christmas-santa' ); ?></strong></label>
+					<input type="text" name="rs_santa_pro_gift_coupon" value="<?php echo esc_attr( $coupon ); ?>" class="widefat" placeholder="SANTA20" style="margin-top:4px;">
+				</div>
+				<div>
+					<label><strong><?php esc_html_e( 'Reward Headline Text:', 'rs-christmas-santa' ); ?></strong></label>
+					<input type="text" name="rs_santa_pro_gift_discount" value="<?php echo esc_attr( $discount ); ?>" class="widefat" placeholder="Get 20% OFF Your Order!" style="margin-top:4px;">
+				</div>
+			</div>
+			<p class="description" style="margin-top:8px;"><?php esc_html_e( 'Places a gently bouncing, wrapped holiday gift box in the corner. When clicked, it bursts with confetti and reveals the exclusive discount voucher with 1-click clipboard copy!', 'rs-christmas-santa' ); ?></p>
+		</div>
+		<?php
+	}
+
+	public function render_exit_intent_field() {
+		$enabled = (int) get_option( 'rs_santa_pro_exit_intent_enable', 0 );
+		?>
+		<div>
+			<div style="margin-top:6px;">
+				<label>
+					<input type="checkbox" name="rs_santa_pro_exit_intent_enable" value="1" <?php checked( $enabled, 1 ); ?>>
+					<strong><?php esc_html_e( 'Enable Exit-Intent Holiday Retention Modal', 'rs-christmas-santa' ); ?></strong>
+				</label>
+			</div>
+			<p class="description"><?php esc_html_e( 'Detects when a visitor moves their cursor to close the browser tab and swoops in with Santa and a last-chance holiday discount to recover abandoning shoppers.', 'rs-christmas-santa' ); ?></p>
+		</div>
+		<?php
+	}
+
+	public function render_checkout_protect_field() {
+		$protect = (int) get_option( 'rs_santa_pro_checkout_protect', 1 );
+		?>
+		<div>
+			<div style="margin-top:6px;">
+				<label>
+					<input type="checkbox" name="rs_santa_pro_checkout_protect" value="1" <?php checked( $protect, 1 ); ?>>
+					<strong><?php esc_html_e( 'Smart Checkout Protection: Automatically hide effects on WooCommerce Cart & Checkout', 'rs-christmas-santa' ); ?></strong>
+				</label>
+			</div>
+			<p class="description"><?php esc_html_e( 'Suppresses all floating avatars, sleigh animations, music, and pop-ups on the checkout page to maximize sales conversions.', 'rs-christmas-santa' ); ?></p>
+		</div>
+		<?php
+	}
 }

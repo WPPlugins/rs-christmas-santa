@@ -97,6 +97,13 @@ class Rs_Christmas_Santa_Admin {
 			'rs_christmas_santa_schedule' => __( '📅 Schedule', 'rs-christmas-santa' ),
 		);
 
+		if ( Rs_Christmas_Santa_Pro::is_pro_active() ) {
+			$rs_christmas_santa_tabs['rs_pro_commerce'] = __( '👑 Pro FX & Commerce', 'rs-christmas-santa' );
+			$rs_christmas_santa_tabs['rs_pro']          = __( '🔑 Pro License', 'rs-christmas-santa' );
+		} else {
+			$rs_christmas_santa_tabs['rs_pro']          = __( '⭐ Upgrade to Pro', 'rs-christmas-santa' );
+		}
+
 		$settings_groups = array(
 			'rs_pop_up'                   => 'rs_christmas_santa_options_group',
 			'rs_music'                    => 'rs_christmas_santa_music_options_group',
@@ -108,6 +115,7 @@ class Rs_Christmas_Santa_Admin {
 			'rs_banner'                   => 'rs_christmas_santa_banner_options_group',
 			'rs_count_down'               => 'rs_christmas_santa_countdown_options_group',
 			'rs_christmas_santa_schedule' => 'rs_christmas_santa_schedule_options_group',
+			'rs_pro_commerce'             => 'rs_christmas_santa_pro_options_group',
 		);
 
 		$sections = array(
@@ -121,6 +129,7 @@ class Rs_Christmas_Santa_Admin {
 			'rs_banner'                   => 'rs_christmas_santa_banner_option',
 			'rs_count_down'               => 'rs_christmas_santa_count_down_option',
 			'rs_christmas_santa_schedule' => 'rs_christmas_santa_schedule_option',
+			'rs_pro_commerce'             => 'rs_christmas_santa_pro_commerce_option',
 		);
 		?>
 		<div class="wrap rs-xmas-admin-wrap">
@@ -143,13 +152,23 @@ class Rs_Christmas_Santa_Admin {
 
 			<div class="rs-xmas-main-layout">
 				<div class="rs-xmas-form-col">
+					<?php if ( 'rs_pro' === $active_tab ) : ?>
+						<div class="rs-xmas-card">
+							<?php Rs_Christmas_Santa_Pro::render_admin_card(); ?>
+						</div>
+					<?php else : ?>
 					<form method="post" action="options.php" class="rs-xmas-card">
 						<?php
-						settings_fields( $settings_groups[ $active_tab ] );
-						do_settings_sections( $sections[ $active_tab ] );
+						if ( isset( $settings_groups[ $active_tab ] ) ) {
+							settings_fields( $settings_groups[ $active_tab ] );
+						}
+						if ( isset( $sections[ $active_tab ] ) ) {
+							do_settings_sections( $sections[ $active_tab ] );
+						}
 						submit_button( __( 'Save Changes', 'rs-christmas-santa' ), 'primary rs-save-btn' );
 						?>
 					</form>
+					<?php endif; ?>
 				</div>
 
 				<div class="rs-xmas-sidebar-col">
@@ -250,6 +269,8 @@ class Rs_Christmas_Santa_Admin {
 			return;
 		}
 
+		wp_enqueue_media();
+
 		wp_enqueue_script(
 			$this->plugin_name,
 			RS_CHRISTMAS_SANTA_URL . 'admin/js/rs-christmas-santa-admin.js',
@@ -273,6 +294,15 @@ class Rs_Christmas_Santa_Admin {
 			esc_html__( 'Settings', 'rs-christmas-santa' )
 		);
 		array_unshift( $links, $settings_link );
+
+		if ( ! Rs_Christmas_Santa_Pro::is_pro_active() ) {
+			$links[] = sprintf(
+				'<a href="%s" target="_blank" style="color:#dc2626;font-weight:600;">%s</a>',
+				esc_url( Rs_Christmas_Santa_Pro::get_upgrade_url( 'plugins_page' ) ),
+				esc_html__( '🎅 Upgrade to Pro', 'rs-christmas-santa' )
+			);
+		}
+
 		return $links;
 	}
 

@@ -127,6 +127,17 @@ class Rs_Christmas_Santa {
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-rs-christmas-santa-date-helper.php';
 
+		/**
+		 * Pro feature gate and license management.
+		 */
+		$pro_file = plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-rs-christmas-santa-pro.php';
+		if ( file_exists( $pro_file ) ) {
+			require_once $pro_file;
+			Rs_Christmas_Santa_Pro::init();
+		} else {
+			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-rs-christmas-santa-fallback.php';
+		}
+
 		$this->loader = new Rs_Christmas_Santa_Loader();
 
 	}
@@ -164,6 +175,10 @@ class Rs_Christmas_Santa {
 
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'register_settings' );
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'register_menu' );
+
+		$plugin_basename = plugin_basename( RS_CHRISTMAS_SANTA_DIR . 'rs-christmas-santa.php' );
+		$this->loader->add_filter( 'plugin_action_links_' . $plugin_basename, $plugin_admin, 'add_action_links' );
+		$this->loader->add_filter( 'plugin_row_meta', $plugin_admin, 'add_row_meta', 10, 2 );
 	}
 
 	/**
@@ -182,7 +197,9 @@ class Rs_Christmas_Santa {
 
 		$this->loader->add_action( 'wp_footer', $plugin_public, 'show_popup' );
 		$this->loader->add_action( 'wp_footer', $plugin_public, 'show_audio' );
+		$this->loader->add_action( 'wp_footer', $plugin_public, 'show_gift_box' );
 		$this->loader->add_action( 'wp_body_open', $plugin_public, 'show_banner' );
+		$this->loader->add_action( 'wp_footer', $plugin_public, 'show_banner', 5 );
 		$this->loader->add_action( 'wp_footer', $plugin_public, 'show_lights' );
 		$this->loader->add_action( 'init', $plugin_public, 'register_countdown_shortcode' );
 

@@ -1,0 +1,379 @@
+# Copyright (C) 2026 Khorshed Alam
+# This file is distributed under the GPL-2.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: Rs Christmas Santa 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rs-christmas-santa\n"
+"Last-Translator: Khorshed Alam <robelsust@gmail.com>\n"
+"Language-Team: English\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-09T14:35:00+00:00\n"
+"PO-Revision-Date: 2026-09-09T14:35:00+00:00\n"
+"X-Generator: WP-CLI 2.9.0\n"
+"X-Domain: rs-christmas-santa\n"
+
+msgid "Activate Effects Before Christmas"
+msgstr ""
+
+msgid "Activate a realistic, smooth 60fps snowfall effect across your whole website."
+msgstr ""
+
+msgid "Animation Effect"
+msgstr ""
+
+msgid "Attention Seekers"
+msgstr ""
+
+msgid "Automated Schedule Settings"
+msgstr ""
+
+msgid "Automatically activate all effects only within the chosen days/hours leading up to Christmas."
+msgstr ""
+
+msgid "Banner Greeting Text"
+msgstr ""
+
+msgid "Bottom Left Corner"
+msgstr ""
+
+msgid "Bottom Right Corner"
+msgstr ""
+
+msgid "Bouncing"
+msgstr ""
+
+msgid "Bring joy and festive holiday magic to your WordPress website!"
+msgstr ""
+
+msgid "Bulb Style"
+msgstr ""
+
+msgid "Button / Link Text"
+msgstr ""
+
+msgid "Button / Link URL"
+msgstr ""
+
+msgid "C9 / Large Bulbs"
+msgstr ""
+
+msgid "Christmas Countdown"
+msgstr ""
+
+msgid "Christmas Countdown Settings"
+msgstr ""
+
+msgid "Christmas Lights / Fairy Lights"
+msgstr ""
+
+msgid "Christmas Santa"
+msgstr ""
+
+msgid "Christmas in"
+msgstr ""
+
+msgid "Classic Bulbs"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Close Music"
+msgstr ""
+
+msgid "Color Scheme"
+msgstr ""
+
+msgid "Confetti Celebration Burst"
+msgstr ""
+
+msgid "Countdown Graphic Style"
+msgstr ""
+
+msgid "Countdown Shortcode:"
+msgstr ""
+
+msgid "Days Left"
+msgstr ""
+
+msgid "Days Suffix Label"
+msgstr ""
+
+msgid "Default is white (#ffffff)."
+msgstr ""
+
+msgid "Dismiss Banner"
+msgstr ""
+
+msgid "Display animated string lights hanging along the top of your website."
+msgstr ""
+
+msgid "Display floating Santa avatar on website."
+msgstr ""
+
+msgid "Display on Specific Pages"
+msgstr ""
+
+msgid "Enable Auto-Schedule"
+msgstr ""
+
+msgid "Enable Banner"
+msgstr ""
+
+msgid "Enable Christmas Lights"
+msgstr ""
+
+msgid "Enable Confetti Burst"
+msgstr ""
+
+msgid "Enable Countdown"
+msgstr ""
+
+msgid "Enable Cursor Trail"
+msgstr ""
+
+msgid "Enable Music Player"
+msgstr ""
+
+msgid "Enable Santa Pop-Up"
+msgstr ""
+
+msgid "Enable Sleigh Animation"
+msgstr ""
+
+msgid "Enable Snowfall Effect"
+msgstr ""
+
+msgid "Enable continuous flying animation loop for Santa."
+msgstr ""
+
+msgid "Enable countdown shortcode [rs_christmas_santa_count_down]."
+msgstr ""
+
+msgid "Fading"
+msgstr ""
+
+msgid "Fast"
+msgstr ""
+
+msgid "Festive Cursor Trail"
+msgstr ""
+
+msgid "Flight Speed"
+msgstr ""
+
+msgid "Fly Direction"
+msgstr ""
+
+msgid "Flying Santa Animation"
+msgstr ""
+
+msgid "Header Label"
+msgstr ""
+
+msgid "Hide festive popup and effects on mobile phones for cleaner navigation."
+msgstr ""
+
+msgid "Holiday Announcement Bar"
+msgstr ""
+
+msgid "Holiday Music Settings"
+msgstr ""
+
+msgid "Icicle Drops"
+msgstr ""
+
+msgid "Leave all unchecked to display on all pages."
+msgstr ""
+
+msgid "Merry Christmas!"
+msgstr ""
+
+msgid "Mobile Devices"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Periodically fly Santa's sleigh with reindeer across the screen."
+msgstr ""
+
+msgid "Play / Pause"
+msgstr ""
+
+msgid "Plugin on WordPress.org"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Preview changes interactively as you configure options."
+msgstr ""
+
+msgid "Rate 5 Stars ★★★★★"
+msgstr ""
+
+msgid "Repeat Every (seconds)"
+msgstr ""
+
+msgid "Round / Globe"
+msgstr ""
+
+msgid "Rs Christmas Santa"
+msgstr ""
+
+msgid "Santa Avatar Style"
+msgstr ""
+
+msgid "Santa Pop-Up Settings"
+msgstr ""
+
+msgid "Santa Sleigh Fly-Across"
+msgstr ""
+
+msgid "Save Changes"
+msgstr ""
+
+msgid "Screen Position"
+msgstr ""
+
+msgid "Select Christmas Track"
+msgstr ""
+
+msgid "Show a festive particle trail following the mouse cursor. Automatically hidden on touch devices."
+msgstr ""
+
+msgid "Show a sticky festive announcement bar at the top of your website."
+msgstr ""
+
+msgid "Show holiday background music player at the bottom of the screen."
+msgstr ""
+
+msgid "Sliding & Zooming"
+msgstr ""
+
+msgid "Slow (Scenic)"
+msgstr ""
+
+msgid "Snow Intensity"
+msgstr ""
+
+msgid "Snowfall Animation Settings"
+msgstr ""
+
+msgid "Snowflake Color"
+msgstr ""
+
+msgid "Specials"
+msgstr ""
+
+msgid "Star-Shaped"
+msgstr ""
+
+msgid "Style %d"
+msgstr ""
+
+msgid "Support Forum"
+msgstr ""
+
+msgid "Theme %d"
+msgstr ""
+
+msgid "Top + Bottom Edges"
+msgstr ""
+
+msgid "Top Edge Only"
+msgstr ""
+
+msgid "Trail Particle Style"
+msgstr ""
+
+msgid "Trigger a celebratory confetti explosion when a visitor first arrives during the holiday season. Fires once per session."
+msgstr ""
+
+msgid "e.g. Shop Holiday Deals"
+msgstr ""
+
+msgid "seconds between each sleigh flight (15–600)."
+msgstr ""
+
+msgid "← Left to Right →"
+msgstr ""
+
+msgid "→ Right to Left ←"
+msgstr ""
+
+msgid "⏱️ Countdown"
+msgstr ""
+
+msgid "✨ Cursor Trail"
+msgstr ""
+
+msgid "✨ Sparkles"
+msgstr ""
+
+msgid "❄️ Blue & Silver"
+msgstr ""
+
+msgid "❄️ Light Snowfall (Gentle)"
+msgstr ""
+
+msgid "❄️ Snowfall"
+msgstr ""
+
+msgid "❄️ Snowflakes"
+msgstr ""
+
+msgid "❄️❄️ Medium Snowfall (Festive)"
+msgstr ""
+
+msgid "❄️❄️❄️ Heavy Blizzard (Winter Wonder)"
+msgstr ""
+
+msgid "⭐ Gold"
+msgstr ""
+
+msgid "⭐ Stars"
+msgstr ""
+
+msgid "🌈 Multicolor"
+msgstr ""
+
+msgid "🎁 Banner"
+msgstr ""
+
+msgid "🎄 Lights"
+msgstr ""
+
+msgid "🎄 Quick Info & Help"
+msgstr ""
+
+msgid "🎄 Red & Green"
+msgstr ""
+
+msgid "🎅 Merry Christmas & Happy Holidays!"
+msgstr ""
+
+msgid "🎅 Santa Pop-Up"
+msgstr ""
+
+msgid "🎊 Confetti"
+msgstr ""
+
+msgid "🎵 Music"
+msgstr ""
+
+msgid "👁️ Live Preview"
+msgstr ""
+
+msgid "📅 Schedule"
+msgstr ""
+
+msgid "🔥 Warm White"
+msgstr ""
+
+msgid "🛷 Sleigh"
+msgstr ""
+

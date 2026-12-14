@@ -1,0 +1,380 @@
+# Translation of Rs Christmas Santa in Spanish (Spain)
+# Copyright (C) 2026 Khorshed Alam
+# This file is distributed under the GPL-2.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: Rs Christmas Santa 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rs-christmas-santa\n"
+"Last-Translator: Khorshed Alam <robelsust@gmail.com>\n"
+"Language-Team: Spanish (Spain)\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-09-09T14:35:00+00:00\n"
+"X-Generator: WP-CLI 2.9.0\n"
+"X-Domain: rs-christmas-santa\n"
+
+msgid "Activate Effects Before Christmas"
+msgstr "Activar efectos antes de Navidad"
+
+msgid "Activate a realistic, smooth 60fps snowfall effect across your whole website."
+msgstr "Activa un efecto de nevada realista y fluido a 60 fps en todo tu sitio web."
+
+msgid "Animation Effect"
+msgstr "Efecto de animación"
+
+msgid "Attention Seekers"
+msgstr "Llamativos"
+
+msgid "Automated Schedule Settings"
+msgstr "Ajustes de programación automática"
+
+msgid "Automatically activate all effects only within the chosen days/hours leading up to Christmas."
+msgstr "Activar automáticamente todos los efectos solo en los días u horas previos a Navidad."
+
+msgid "Banner Greeting Text"
+msgstr "Texto de saludo del banner"
+
+msgid "Bottom Left Corner"
+msgstr "Esquina inferior izquierda"
+
+msgid "Bottom Right Corner"
+msgstr "Esquina inferior derecha"
+
+msgid "Bouncing"
+msgstr "Rebote"
+
+msgid "Bring joy and festive holiday magic to your WordPress website!"
+msgstr "¡Lleva la alegría y la magia navideña a tu sitio web de WordPress!"
+
+msgid "Bulb Style"
+msgstr "Estilo de bombilla"
+
+msgid "Button / Link Text"
+msgstr "Texto del botón / enlace"
+
+msgid "Button / Link URL"
+msgstr "URL del botón / enlace"
+
+msgid "C9 / Large Bulbs"
+msgstr "C9 / Bombillas grandes"
+
+msgid "Christmas Countdown"
+msgstr "Cuenta regresiva de Navidad"
+
+msgid "Christmas Countdown Settings"
+msgstr "Ajustes de cuenta regresiva de Navidad"
+
+msgid "Christmas Lights / Fairy Lights"
+msgstr "Luces navideñas / Guirnaldas de luces"
+
+msgid "Christmas Santa"
+msgstr "Papá Noel / Santa Claus"
+
+msgid "Christmas in"
+msgstr "Navidad en"
+
+msgid "Classic Bulbs"
+msgstr "Bombillas clásicas"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Close Music"
+msgstr "Cerrar música"
+
+msgid "Color Scheme"
+msgstr "Esquema de colores"
+
+msgid "Confetti Celebration Burst"
+msgstr "Explosión festiva de confeti"
+
+msgid "Countdown Graphic Style"
+msgstr "Estilo gráfico de cuenta regresiva"
+
+msgid "Countdown Shortcode:"
+msgstr "Shortcode de cuenta regresiva:"
+
+msgid "Days Left"
+msgstr "Días restantes"
+
+msgid "Days Suffix Label"
+msgstr "Etiqueta sufijo de días"
+
+msgid "Default is white (#ffffff)."
+msgstr "Por defecto es blanco (#ffffff)."
+
+msgid "Dismiss Banner"
+msgstr "Descartar banner"
+
+msgid "Display animated string lights hanging along the top of your website."
+msgstr "Muestra guirnaldas de luces animadas colgando en la parte superior de tu sitio."
+
+msgid "Display floating Santa avatar on website."
+msgstr "Muestra un avatar flotante de Papá Noel en el sitio web."
+
+msgid "Display on Specific Pages"
+msgstr "Mostrar en páginas específicas"
+
+msgid "Enable Auto-Schedule"
+msgstr "Habilitar programación automática"
+
+msgid "Enable Banner"
+msgstr "Habilitar banner"
+
+msgid "Enable Christmas Lights"
+msgstr "Habilitar luces navideñas"
+
+msgid "Enable Confetti Burst"
+msgstr "Habilitar explosión de confeti"
+
+msgid "Enable Countdown"
+msgstr "Habilitar cuenta regresiva"
+
+msgid "Enable Cursor Trail"
+msgstr "Habilitar rastro del cursor"
+
+msgid "Enable Music Player"
+msgstr "Habilitar reproductor de música"
+
+msgid "Enable Santa Pop-Up"
+msgstr "Habilitar pop-up de Papá Noel"
+
+msgid "Enable Sleigh Animation"
+msgstr "Habilitar animación del trineo"
+
+msgid "Enable Snowfall Effect"
+msgstr "Habilitar efecto de nevada"
+
+msgid "Enable continuous flying animation loop for Santa."
+msgstr "Habilitar animación de vuelo continuo para Papá Noel."
+
+msgid "Enable countdown shortcode [rs_christmas_santa_count_down]."
+msgstr "Habilitar shortcode de cuenta regresiva [rs_christmas_santa_count_down]."
+
+msgid "Fading"
+msgstr "Desvanecimiento"
+
+msgid "Fast"
+msgstr "Rápido"
+
+msgid "Festive Cursor Trail"
+msgstr "Rastro festivo del cursor"
+
+msgid "Flight Speed"
+msgstr "Velocidad de vuelo"
+
+msgid "Fly Direction"
+msgstr "Dirección de vuelo"
+
+msgid "Flying Santa Animation"
+msgstr "Animación de Papá Noel volando"
+
+msgid "Header Label"
+msgstr "Etiqueta de encabezado"
+
+msgid "Hide festive popup and effects on mobile phones for cleaner navigation."
+msgstr "Ocultar pop-up festivo y efectos en móviles para una navegación más limpia."
+
+msgid "Holiday Announcement Bar"
+msgstr "Barra de anuncios festivos"
+
+msgid "Holiday Music Settings"
+msgstr "Ajustes de música navideña"
+
+msgid "Icicle Drops"
+msgstr "Gotas de carámbano"
+
+msgid "Leave all unchecked to display on all pages."
+msgstr "Deje todo desmarcado para mostrar en todas las páginas."
+
+msgid "Merry Christmas!"
+msgstr "¡Feliz Navidad!"
+
+msgid "Mobile Devices"
+msgstr "Dispositivos móviles"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Periodically fly Santa's sleigh with reindeer across the screen."
+msgstr "Hacer volar periódicamente el trineo de Papá Noel con renos por la pantalla."
+
+msgid "Play / Pause"
+msgstr "Reproducir / Pausar"
+
+msgid "Plugin on WordPress.org"
+msgstr "Plugin en WordPress.org"
+
+msgid "Position"
+msgstr "Posición"
+
+msgid "Preview changes interactively as you configure options."
+msgstr "Previsualice los cambios interactivamente mientras configura las opciones."
+
+msgid "Rate 5 Stars ★★★★★"
+msgstr "Calificar con 5 estrellas ★★★★★"
+
+msgid "Repeat Every (seconds)"
+msgstr "Repetir cada (segundos)"
+
+msgid "Round / Globe"
+msgstr "Redonda / Globo"
+
+msgid "Rs Christmas Santa"
+msgstr "Rs Christmas Santa"
+
+msgid "Santa Avatar Style"
+msgstr "Estilo de avatar de Papá Noel"
+
+msgid "Santa Pop-Up Settings"
+msgstr "Ajustes del pop-up de Papá Noel"
+
+msgid "Santa Sleigh Fly-Across"
+msgstr "Vuelo del trineo de Papá Noel"
+
+msgid "Save Changes"
+msgstr "Guardar cambios"
+
+msgid "Screen Position"
+msgstr "Posición en pantalla"
+
+msgid "Select Christmas Track"
+msgstr "Seleccionar pista navideña"
+
+msgid "Show a festive particle trail following the mouse cursor. Automatically hidden on touch devices."
+msgstr "Muestra un rastro de partículas festivas tras el cursor del ratón. Oculto automáticamente en pantallas táctiles."
+
+msgid "Show a sticky festive announcement bar at the top of your website."
+msgstr "Muestra una barra de anuncios festiva fija en la parte superior de su sitio web."
+
+msgid "Show holiday background music player at the bottom of the screen."
+msgstr "Muestra el reproductor de música navideña de fondo en la parte inferior de la pantalla."
+
+msgid "Sliding & Zooming"
+msgstr "Deslizamiento y zoom"
+
+msgid "Slow (Scenic)"
+msgstr "Lento (Escénico)"
+
+msgid "Snow Intensity"
+msgstr "Intensidad de la nieve"
+
+msgid "Snowfall Animation Settings"
+msgstr "Ajustes de animación de nevada"
+
+msgid "Snowflake Color"
+msgstr "Color de los copos de nieve"
+
+msgid "Specials"
+msgstr "Especiales"
+
+msgid "Star-Shaped"
+msgstr "En forma de estrella"
+
+msgid "Style %d"
+msgstr "Estilo %d"
+
+msgid "Support Forum"
+msgstr "Foro de soporte"
+
+msgid "Theme %d"
+msgstr "Tema %d"
+
+msgid "Top + Bottom Edges"
+msgstr "Bordes superior e inferior"
+
+msgid "Top Edge Only"
+msgstr "Solo borde superior"
+
+msgid "Trail Particle Style"
+msgstr "Estilo de partículas del rastro"
+
+msgid "Trigger a celebratory confetti explosion when a visitor first arrives during the holiday season. Fires once per session."
+msgstr "Lanza una explosión de confeti festivo cuando un visitante llega durante la temporada navideña. Una vez por sesión."
+
+msgid "e.g. Shop Holiday Deals"
+msgstr "p. ej. Ofertas de Navidad"
+
+msgid "seconds between each sleigh flight (15–600)."
+msgstr "segundos entre cada vuelo del trineo (15–600)."
+
+msgid "← Left to Right →"
+msgstr "← Izquierda a Derecha →"
+
+msgid "→ Right to Left ←"
+msgstr "→ Derecha a Izquierda ←"
+
+msgid "⏱️ Countdown"
+msgstr "⏱️ Cuenta regresiva"
+
+msgid "✨ Cursor Trail"
+msgstr "✨ Rastro del cursor"
+
+msgid "✨ Sparkles"
+msgstr "✨ Destellos"
+
+msgid "❄️ Blue & Silver"
+msgstr "❄️ Azul y Plata"
+
+msgid "❄️ Light Snowfall (Gentle)"
+msgstr "❄️ Nevada suave (Ligera)"
+
+msgid "❄️ Snowfall"
+msgstr "❄️ Nevada"
+
+msgid "❄️ Snowflakes"
+msgstr "❄️ Copos de nieve"
+
+msgid "❄️❄️ Medium Snowfall (Festive)"
+msgstr "❄️❄️ Nevada media (Festiva)"
+
+msgid "❄️❄️❄️ Heavy Blizzard (Winter Wonder)"
+msgstr "❄️❄️❄️ Ventisca fuerte (Maravilla invernal)"
+
+msgid "⭐ Gold"
+msgstr "⭐ Dorado"
+
+msgid "⭐ Stars"
+msgstr "⭐ Estrellas"
+
+msgid "🌈 Multicolor"
+msgstr "🌈 Multicolor"
+
+msgid "🎁 Banner"
+msgstr "🎁 Banner"
+
+msgid "🎄 Lights"
+msgstr "🎄 Luces"
+
+msgid "🎄 Quick Info & Help"
+msgstr "🎄 Información rápida y ayuda"
+
+msgid "🎄 Red & Green"
+msgstr "🎄 Rojo y Verde"
+
+msgid "🎅 Merry Christmas & Happy Holidays!"
+msgstr "🎅 ¡Feliz Navidad y Próspero Año Nuevo!"
+
+msgid "🎅 Santa Pop-Up"
+msgstr "🎅 Pop-up de Papá Noel"
+
+msgid "🎊 Confetti"
+msgstr "🎊 Confeti"
+
+msgid "🎵 Music"
+msgstr "🎵 Música"
+
+msgid "👁️ Live Preview"
+msgstr "👁️ Vista previa en vivo"
+
+msgid "📅 Schedule"
+msgstr "📅 Programación"
+
+msgid "🔥 Warm White"
+msgstr "🔥 Blanco cálido"
+
+msgid "🛷 Sleigh"
+msgstr "🛷 Trineo"
+

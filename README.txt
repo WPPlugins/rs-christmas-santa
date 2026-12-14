@@ -2,9 +2,9 @@
 Contributors: therssoftware
 Tags: christmas, snowfall, christmas lights, holiday music, christmas countdown
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,23 @@ All effects can be individually toggled and scheduled so you have complete contr
 * 📱 **Mobile Optimization:** Option to disable or adapt animations on mobile devices for seamless user experience.
 * 👁️ **Interactive Live Preview:** Admin dashboard includes real-time live preview of all visual styles.
 * 🧩 **Gutenberg Block:** Native WordPress block editor support for the Christmas Countdown timer.
+
+---
+
+### 👑 Premium Features (Rs Christmas Santa Pro)
+
+Need advanced holiday e-commerce conversion power and custom branding? **Rs Christmas Santa Pro** unlocks:
+
+* 🎁 **Floating Holiday Gift Box Pop-Up:** An animated bouncing gift box that visitors can click to reveal an exclusive WooCommerce discount code with confetti and 1-click clipboard copy.
+* 🎅 **Custom Brand Mascot Uploader:** Upload your company mascot, branded character, or custom avatar (.png, .webp, .svg) to fly across the screen instead of the stock Santa.
+* 🎵 **Custom Holiday Soundtrack MP3 Uploader:** Upload your own branded audio jingles directly through the WordPress Media Library.
+* 🛷 **Parachute Gift Drops:** Santa's flying sleigh drops mystery holiday gift packages as he flies across the sky!
+* 🛑 **Exit-Intent Holiday Retention Modal:** Detects abandoning shoppers and presents a festive last-chance discount to recover lost sales.
+* 🛒 **WooCommerce Checkout Protection:** Automatically suppresses all floating animations and pop-ups on Cart and Checkout pages to maximize sales conversions.
+
+[Learn more about Rs Christmas Santa Pro & Pricing](https://wp.therssoftware.com/plugins/rs-christmas-santa/)
+
+---
 
 == Installation ==
 
@@ -66,6 +83,9 @@ The cursor trail is automatically hidden on touch devices since there's no mouse
 6. **Intuitive Admin Settings & Live Preview:** Granular tabbed settings with real-time interactive preview.
 
 == Changelog ==
+
+= 1.2.1 =
+* **Enhancement:** Added clickable PRO feature badges in Free edition settings linking to Rs Christmas Santa Pro details.
 
 = 1.2.0 =
 * **Feature:** Added Christmas Lights / Fairy Lights with 5 bulb styles (Classic, C9, Round, Star, Icicle) and 5 color schemes.

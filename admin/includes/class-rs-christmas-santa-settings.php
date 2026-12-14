@@ -49,9 +49,15 @@ class Rs_Christmas_Santa_Settings {
 		register_setting( 'rs_christmas_santa_options_group', 'rs_christmas_santa_awesome_santa_flying_type', 'sanitize_html_class' );
 		register_setting( 'rs_christmas_santa_options_group', 'rs_christmas_santa_awesome_santa_show_on_page', array( $this->fields, 'sanitize_array_int' ) );
 		register_setting( 'rs_christmas_santa_options_group', 'rs_christmas_santa_disable_mobile', 'absint' );
+		if ( $is_pro ) {
+			register_setting( 'rs_christmas_santa_options_group', 'rs_santa_pro_custom_mascot_url', 'esc_url_raw' );
+		}
 
 		add_settings_section( 'rs_christmas_santa_pop_up_section', __( 'Santa Pop-Up Settings', 'rs-christmas-santa' ), null, 'rs_christmas_santa_pop_up_option' );
 		add_settings_field( 'rs_christmas_santa_awesome_santa', __( 'Enable Santa Pop-Up', 'rs-christmas-santa' ), array( $this->fields, 'render_awesome_santa_field' ), 'rs_christmas_santa_pop_up_option', 'rs_christmas_santa_pop_up_section' );
+		if ( $is_pro ) {
+			add_settings_field( 'rs_santa_pro_custom_mascot_url', __( 'Custom Brand Mascot Upload', 'rs-christmas-santa' ), array( $this->fields, 'render_custom_mascot_field' ), 'rs_christmas_santa_pop_up_option', 'rs_christmas_santa_pop_up_section' );
+		}
 		add_settings_field( 'rs_christmas_santa_pop_up_type', __( 'Santa Avatar Style', 'rs-christmas-santa' ), array( $this->fields, 'render_pop_up_type_field' ), 'rs_christmas_santa_pop_up_option', 'rs_christmas_santa_pop_up_section' );
 		add_settings_field( 'rs_christmas_santa_pop_up_position', __( 'Screen Position', 'rs-christmas-santa' ), array( $this->fields, 'render_pop_up_position_field' ), 'rs_christmas_santa_pop_up_option', 'rs_christmas_santa_pop_up_section' );
 		add_settings_field( 'rs_christmas_santa_awesome_santa_flying', __( 'Flying Santa Animation', 'rs-christmas-santa' ), array( $this->fields, 'render_santa_flying_field' ), 'rs_christmas_santa_pop_up_option', 'rs_christmas_santa_pop_up_section' );
@@ -63,9 +69,15 @@ class Rs_Christmas_Santa_Settings {
 		register_setting( 'rs_christmas_santa_music_options_group', 'rs_christmas_santa_music_activation', 'absint' );
 		register_setting( 'rs_christmas_santa_music_options_group', 'rs_christmas_santa_music_item', 'sanitize_file_name' );
 		register_setting( 'rs_christmas_santa_music_options_group', 'rs_christmas_santa_music_show_on_page', array( $this->fields, 'sanitize_array_int' ) );
+		if ( $is_pro ) {
+			register_setting( 'rs_christmas_santa_music_options_group', 'rs_santa_pro_custom_music_url', 'esc_url_raw' );
+		}
 
 		add_settings_section( 'rs_christmas_santa_music_section', __( 'Holiday Music Settings', 'rs-christmas-santa' ), null, 'rs_christmas_santa_music_option' );
 		add_settings_field( 'rs_christmas_santa_music_activation', __( 'Enable Music Player', 'rs-christmas-santa' ), array( $this->fields, 'render_music_activation_field' ), 'rs_christmas_santa_music_option', 'rs_christmas_santa_music_section' );
+		if ( $is_pro ) {
+			add_settings_field( 'rs_santa_pro_custom_music_url', __( 'Custom Holiday Music MP3 Upload', 'rs-christmas-santa' ), array( $this->fields, 'render_custom_music_field' ), 'rs_christmas_santa_music_option', 'rs_christmas_santa_music_section' );
+		}
 		add_settings_field( 'rs_christmas_santa_music_item', __( 'Select Christmas Track', 'rs-christmas-santa' ), array( $this->fields, 'render_music_item_field' ), 'rs_christmas_santa_music_option', 'rs_christmas_santa_music_section' );
 		add_settings_field( 'rs_christmas_santa_music_show_on_page', __( 'Display on Specific Pages', 'rs-christmas-santa' ), array( $this->fields, 'render_music_show_on_page_field' ), 'rs_christmas_santa_music_option', 'rs_christmas_santa_music_section' );
 
@@ -104,9 +116,15 @@ class Rs_Christmas_Santa_Settings {
 		register_setting( 'rs_christmas_santa_sleigh_options_group', 'rs_christmas_santa_sleigh_direction', 'sanitize_key' );
 		register_setting( 'rs_christmas_santa_sleigh_options_group', 'rs_christmas_santa_sleigh_interval', 'absint' );
 		register_setting( 'rs_christmas_santa_sleigh_options_group', 'rs_christmas_santa_sleigh_speed', 'sanitize_text_field' );
+		if ( $is_pro ) {
+			register_setting( 'rs_christmas_santa_sleigh_options_group', 'rs_santa_pro_sleigh_drop', 'absint' );
+		}
 
 		add_settings_section( 'rs_christmas_santa_sleigh_section', __( 'Santa Sleigh Fly-Across', 'rs-christmas-santa' ), null, 'rs_christmas_santa_sleigh_option' );
 		add_settings_field( 'rs_christmas_santa_sleigh_active', __( 'Enable Sleigh Animation', 'rs-christmas-santa' ), array( $this->fields, 'render_sleigh_active_field' ), 'rs_christmas_santa_sleigh_option', 'rs_christmas_santa_sleigh_section' );
+		if ( $is_pro ) {
+			add_settings_field( 'rs_santa_pro_sleigh_drop', __( 'Parachute Gift Drops', 'rs-christmas-santa' ), array( $this->fields, 'render_sleigh_drop_field' ), 'rs_christmas_santa_sleigh_option', 'rs_christmas_santa_sleigh_section' );
+		}
 		add_settings_field( 'rs_christmas_santa_sleigh_direction', __( 'Fly Direction', 'rs-christmas-santa' ), array( $this->fields, 'render_sleigh_direction_field' ), 'rs_christmas_santa_sleigh_option', 'rs_christmas_santa_sleigh_section' );
 		add_settings_field( 'rs_christmas_santa_sleigh_interval', __( 'Repeat Every (seconds)', 'rs-christmas-santa' ), array( $this->fields, 'render_sleigh_interval_field' ), 'rs_christmas_santa_sleigh_option', 'rs_christmas_santa_sleigh_section' );
 		add_settings_field( 'rs_christmas_santa_sleigh_speed', __( 'Flight Speed', 'rs-christmas-santa' ), array( $this->fields, 'render_sleigh_speed_field' ), 'rs_christmas_santa_sleigh_option', 'rs_christmas_santa_sleigh_section' );
@@ -148,5 +166,19 @@ class Rs_Christmas_Santa_Settings {
 		add_settings_section( 'rs_christmas_santa_schedule_section', __( 'Automated Schedule Settings', 'rs-christmas-santa' ), null, 'rs_christmas_santa_schedule_option' );
 		add_settings_field( 'rs_christmas_santa_schedule_active', __( 'Enable Auto-Schedule', 'rs-christmas-santa' ), array( $this->fields, 'render_schedule_active_field' ), 'rs_christmas_santa_schedule_option', 'rs_christmas_santa_schedule_section' );
 		add_settings_field( 'rs_christmas_santa_schedule_before_date', __( 'Activate Effects Before Christmas', 'rs-christmas-santa' ), array( $this->fields, 'render_schedule_before_date_field' ), 'rs_christmas_santa_schedule_option', 'rs_christmas_santa_schedule_section' );
+
+		// --- Pro FX & Commerce (Pro Only) ---
+		if ( $is_pro ) {
+			register_setting( 'rs_christmas_santa_pro_options_group', 'rs_santa_pro_gift_box_enable', 'absint' );
+			register_setting( 'rs_christmas_santa_pro_options_group', 'rs_santa_pro_gift_coupon', 'sanitize_text_field' );
+			register_setting( 'rs_christmas_santa_pro_options_group', 'rs_santa_pro_gift_discount', 'sanitize_text_field' );
+			register_setting( 'rs_christmas_santa_pro_options_group', 'rs_santa_pro_exit_intent_enable', 'absint' );
+			register_setting( 'rs_christmas_santa_pro_options_group', 'rs_santa_pro_checkout_protect', 'absint' );
+
+			add_settings_section( 'rs_christmas_santa_pro_commerce_section', __( 'Holiday E-Commerce & Pro Conversion Powerhouse', 'rs-christmas-santa' ), null, 'rs_christmas_santa_pro_commerce_option' );
+			add_settings_field( 'rs_santa_pro_gift_box_enable', __( 'Floating Holiday Gift Box Pop-Up', 'rs-christmas-santa' ), array( $this->fields, 'render_gift_box_field' ), 'rs_christmas_santa_pro_commerce_option', 'rs_christmas_santa_pro_commerce_section' );
+			add_settings_field( 'rs_santa_pro_exit_intent_enable', __( 'Exit-Intent Holiday Retention Modal', 'rs-christmas-santa' ), array( $this->fields, 'render_exit_intent_field' ), 'rs_christmas_santa_pro_commerce_option', 'rs_christmas_santa_pro_commerce_section' );
+			add_settings_field( 'rs_santa_pro_checkout_protect', __( 'WooCommerce Checkout Protection', 'rs-christmas-santa' ), array( $this->fields, 'render_checkout_protect_field' ), 'rs_christmas_santa_pro_commerce_option', 'rs_christmas_santa_pro_commerce_section' );
+		}
 	}
 }

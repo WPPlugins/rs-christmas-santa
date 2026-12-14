@@ -13,10 +13,10 @@
  * @package           Rs_Christmas_Santa
  *
  * @wordpress-plugin
- * Plugin Name:       Rs Christmas Santa
+ * Plugin Name:       Rs Christmas Santa – Snowfall, Christmas Lights, Holiday Music, Flying Sleigh & Countdown
  * Plugin URI:        https://therssoftware.com
- * Description:       Celebrate the holiday season with Santa Pop-Up, festive Music, Snowfall, Christmas Lights, Cursor Trail, Flying Sleigh, Confetti, Countdown to Christmas, and Holiday Announcement Banner.
- * Version:           1.2.0
+ * Description:       Celebrate the holidays with falling snow, Christmas lights, holiday music, flying Santa sleigh, countdown timers, confetti bursts, and banners.
+ * Version:           1.2.1
  * Author:            Khorshed Alam
  * Author URI:        https://therssoftware.com/
  * License:           GPL-2.0+
@@ -35,7 +35,7 @@ if ( ! defined( 'WPINC' ) ) {
  *
  * @since 1.2.0
  */
-define( 'RS_CHRISTMAS_SANTA_VERSION', '1.2.0' );
+define( 'RS_CHRISTMAS_SANTA_VERSION', '1.2.1' );
 define( 'RS_CHRISTMAS_SANTA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RS_CHRISTMAS_SANTA_URL', plugin_dir_url( __FILE__ ) );
 

@@ -19,6 +19,8 @@ if ( '1' !== (string) $countdown_active ) {
 	return '';
 }
 
+wp_enqueue_style( 'rs-christmas-santa', RS_CHRISTMAS_SANTA_URL . 'public/css/rs-christmas-santa-public.css', array(), RS_CHRISTMAS_SANTA_VERSION );
+
 $before_text = isset( $attributes['beforeText'] ) ? $attributes['beforeText'] : get_option( 'rs_christmas_santa_countdown_before_text', __( 'Christmas in', 'rs-christmas-santa' ) );
 $after_text  = isset( $attributes['afterText'] ) ? $attributes['afterText'] : get_option( 'rs_christmas_santa_countdown_after_text', __( 'Days Left', 'rs-christmas-santa' ) );
 $style       = isset( $attributes['style'] ) ? sanitize_file_name( $attributes['style'] ) : sanitize_file_name( get_option( 'rs_christmas_santa_countdown_type', 'count-down-1.png' ) );

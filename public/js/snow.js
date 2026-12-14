@@ -21,6 +21,7 @@
     var RESET_OFFSET     = 5;
 
     document.addEventListener('DOMContentLoaded', function() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var snowConfig = window.rsChristmasSantaSnowConfig || null;
         if (!snowConfig || !snowConfig.enabled) {
             return;

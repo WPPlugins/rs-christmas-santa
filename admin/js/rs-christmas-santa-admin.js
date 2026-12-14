@@ -105,5 +105,37 @@
 
         if (copyBtn) copyBtn.addEventListener('click', copyShortcode);
         if (codeElem) codeElem.addEventListener('click', copyShortcode);
+
+        // ---- PRO: Media Uploader for Custom Mascot & Music ----
+        function setupMediaUploader(btnId, inputId, title, type) {
+            var btn = document.getElementById(btnId);
+            var input = document.getElementById(inputId);
+            if (!btn || !input) return;
+
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (typeof wp === 'undefined' || !wp.media) return;
+
+                var frame = wp.media({
+                    title: title,
+                    button: { text: 'Use Selected Media' },
+                    multiple: false,
+                    library: { type: type }
+                });
+
+                frame.on('select', function() {
+                    var attachment = frame.state().get('selection').first().toJSON();
+                    input.value = attachment.url;
+                    if (inputId === 'rs_santa_pro_custom_mascot_url' && previewImg) {
+                        previewImg.setAttribute('src', attachment.url);
+                    }
+                });
+
+                frame.open();
+            });
+        }
+
+        setupMediaUploader('rs_santa_custom_mascot_btn', 'rs_santa_pro_custom_mascot_url', 'Select Custom Mascot Artwork', 'image');
+        setupMediaUploader('rs_santa_custom_music_btn', 'rs_santa_pro_custom_music_url', 'Select Custom Holiday MP3', 'audio');
     });
 })();

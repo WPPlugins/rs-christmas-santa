@@ -7,6 +7,7 @@
     'use strict';
 
     document.addEventListener('DOMContentLoaded', function() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var config = window.rsChristmasCursorConfig || null;
         if (!config || !config.enabled) return;
 

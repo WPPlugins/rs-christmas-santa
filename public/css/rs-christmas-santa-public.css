@@ -322,3 +322,360 @@
         top: 20%;
     }
 }
+@media (prefers-reduced-motion: reduce) {
+    #rs_pop_up, .rs-xmas-lights *, .rs-sleigh-container, .rs-sleigh-inner, .rs-santa-giftbox-btn, .rs-sleigh-parachute-drop { animation: none !important; transition: none !important; }
+    .rs-sleigh-container { display: none !important; }
+}
+
+/* ==========================================================================
+   RS Christmas Santa PRO: Secret Gift Box, Parachute Drop & Exit Modal
+   ========================================================================== */
+
+/* Floating Gift Box Button */
+.rs-santa-giftbox-wrap {
+    position: relative;
+    z-index: 999980;
+}
+
+.rs-santa-giftbox-trigger,
+.rs-santa-giftbox-btn {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 999980;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    outline: none;
+}
+
+.rs-santa-giftbox-trigger:hover,
+.rs-santa-giftbox-btn:hover {
+    transform: translateY(-4px) scale(1.08);
+}
+
+.rs-santa-giftbox-box {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(225, 29, 72, 0.5), 0 0 15px rgba(255, 215, 0, 0.35);
+    animation: rsGiftBoxBounce 3s ease-in-out infinite;
+}
+
+.rs-santa-giftbox-lid {
+    position: absolute;
+    top: -6px;
+    left: -4px;
+    width: 56px;
+    height: 12px;
+    background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.rs-santa-giftbox-ribbon-v {
+    position: absolute;
+    top: 0;
+    left: 20px;
+    width: 8px;
+    height: 100%;
+    background: #ffd700;
+    box-shadow: 0 0 6px rgba(255, 215, 0, 0.7);
+}
+
+.rs-santa-giftbox-ribbon-h {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: #ffd700;
+    box-shadow: 0 0 6px rgba(255, 215, 0, 0.7);
+}
+
+.rs-santa-giftbox-sparkle {
+    position: absolute;
+    top: -14px;
+    right: -8px;
+    font-size: 16px;
+    color: #fde047;
+    text-shadow: 0 0 8px rgba(253, 224, 71, 0.8);
+    animation: rsGiftIconWobble 1.8s infinite;
+}
+
+.rs-santa-giftbox-badge,
+.rs-santa-giftbox-tag {
+    margin-top: 6px;
+    background: linear-gradient(135deg, #ffd700, #f59e0b);
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+}
+
+.rs-santa-giftbox-icon {
+    font-size: 22px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    animation: rsGiftIconWobble 2s ease-in-out infinite;
+}
+
+@keyframes rsGiftBoxBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes rsGiftIconWobble {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+}
+
+/* Sleigh Parachute Drop */
+.rs-sleigh-parachute-drop {
+    position: fixed;
+    z-index: 999990;
+    cursor: pointer;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: top 4.5s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s ease;
+    animation: rsParachuteDrift 2.5s ease-in-out infinite alternate;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+
+.rs-sleigh-parachute-drop:hover {
+    transform: scale(1.25);
+}
+
+.rs-parachute-canopy {
+    font-size: 32px;
+    line-height: 1;
+    margin-bottom: -4px;
+}
+
+.rs-parachute-box {
+    font-size: 24px;
+    line-height: 1;
+    animation: rsGiftBoxBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes rsParachuteDrift {
+    0% { transform: rotate(-6deg) translateX(-8px); }
+    100% { transform: rotate(6deg) translateX(8px); }
+}
+
+/* Secret Gift Modal Backdrop */
+.rs-santa-gift-modal-backdrop,
+.rs-santa-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 24, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    animation: rsModalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rs-santa-gift-modal-card,
+.rs-santa-modal-card {
+    position: relative;
+    background: linear-gradient(155deg, #0e1726 0%, #16243a 100%);
+    border: 2px solid rgba(255, 215, 0, 0.55);
+    border-radius: 24px;
+    padding: 36px 32px 30px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.7), 0 0 35px rgba(218, 41, 28, 0.35);
+    animation: rsCardPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-sizing: border-box;
+}
+
+.rs-santa-gift-icon {
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+    animation: rsGiftIconWobble 2s ease-in-out infinite;
+}
+
+.rs-santa-modal-card h3,
+.rs-santa-modal-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 10px;
+    line-height: 1.25;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.rs-santa-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #cbd5e1;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.rs-santa-modal-close:hover {
+    background: rgba(239, 68, 68, 0.3);
+    color: #ffffff;
+    transform: rotate(90deg);
+}
+
+.rs-santa-modal-badge {
+    display: inline-block;
+    background: rgba(255, 215, 0, 0.15);
+    border: 1px solid #ffd700;
+    color: #ffd700;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.rs-santa-modal-desc {
+    font-size: 14px;
+    color: #94a3b8;
+    margin: 0 0 20px;
+    line-height: 1.55;
+}
+
+.rs-santa-modal-discount,
+.rs-santa-modal-discount-pill {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 900;
+    padding: 8px 24px;
+    border-radius: 50px;
+    display: inline-block;
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.45);
+    margin: 0 auto 20px;
+    letter-spacing: 1px;
+}
+
+.rs-santa-modal-code-box,
+.rs-santa-modal-coupon-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px dashed rgba(255, 215, 0, 0.6);
+    border-radius: 12px;
+    padding: 8px 10px 8px 16px;
+    margin-bottom: 18px;
+}
+
+.rs-santa-modal-code,
+.rs-santa-coupon-code {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #fbbf24;
+}
+
+.rs-santa-modal-copy-btn,
+.rs-santa-coupon-copy-btn {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    white-space: nowrap;
+}
+
+.rs-santa-modal-copy-btn:hover,
+.rs-santa-coupon-copy-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
+}
+
+.rs-santa-modal-copy-btn.copied,
+.rs-santa-coupon-copy-btn.copied {
+    background: #047857;
+}
+
+.rs-santa-modal-note {
+    font-size: 12px;
+    color: #94a3b8;
+    margin: 0;
+    line-height: 1.5;
+}
+
+@keyframes rsModalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes rsCardPopIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .rs-santa-giftbox-btn {
+        bottom: 16px;
+        left: 16px;
+        padding: 8px 14px 8px 12px;
+    }
+    .rs-santa-giftbox-tag {
+        font-size: 12px;
+    }
+    .rs-santa-gift-modal-card {
+        padding: 28px 20px 22px;
+    }
+    .rs-santa-modal-title {
+        font-size: 20px;
+    }
+    .rs-santa-modal-discount-pill {
+        font-size: 22px;
+        padding: 6px 18px;
+    }
+    .rs-santa-coupon-code {
+        font-size: 17px;
+    }
+}
+

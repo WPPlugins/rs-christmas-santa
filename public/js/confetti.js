@@ -6,6 +6,7 @@
     'use strict';
 
     document.addEventListener('DOMContentLoaded', function() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var config = window.rsChristmasConfettiConfig || null;
         if (!config || !config.enabled) return;
 
@@ -15,6 +16,8 @@
 
         // Optional delay before burst
         var delay = parseInt(config.delay, 10) || 800;
+
+        window.rsLaunchConfetti = fireBurst;
 
         setTimeout(function() {
             fireBurst();
